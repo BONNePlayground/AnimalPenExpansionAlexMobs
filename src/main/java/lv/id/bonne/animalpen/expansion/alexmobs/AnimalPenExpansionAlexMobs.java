@@ -125,6 +125,20 @@ public class AnimalPenExpansionAlexMobs
                     bird.flapAmount = 1f;
                 }
             });
+
+
+        AnimalPenMobAnimationsRegistry.AVIARY_ANIMATIONS.put(AMEntityRegistry.BLUE_JAY.get(),
+            mob -> {
+                if (mob instanceof EntityBlueJay bird)
+                {
+                    bird.setFlying(true);
+
+                    bird.prevFlyProgress = 5;
+                    bird.flyProgress = 5;
+                    bird.prevFlapAmount = 1f;
+                    bird.flapAmount = 1f;
+                }
+            });
     }
 
 

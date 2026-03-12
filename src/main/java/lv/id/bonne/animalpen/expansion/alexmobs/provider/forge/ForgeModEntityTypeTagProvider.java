@@ -68,7 +68,9 @@ public class ForgeModEntityTypeTagProvider extends EntityTypeTagsProvider
             addOptional(AMEntityRegistry.RHINOCEROS.getId()).
             addOptional(AMEntityRegistry.SUGAR_GLIDER.getId()).
             addOptional(AMEntityRegistry.POTOO.getId()).
-            addOptional(AMEntityRegistry.MUDSKIPPER.getId());
+            addOptional(AMEntityRegistry.MUDSKIPPER.getId()).
+            addOptional(AMEntityRegistry.SKUNK.getId()).
+            addOptional(AMEntityRegistry.BANANA_SLUG.getId());
 
         this.tag(AnimalPenTags.BIRD_CATCHER_PICKABLE).
             addOptional(AMEntityRegistry.BALD_EAGLE.getId()).
@@ -80,7 +82,8 @@ public class ForgeModEntityTypeTagProvider extends EntityTypeTagsProvider
             addOptional(AMEntityRegistry.SEAGULL.getId()).
             addOptional(AMEntityRegistry.SPECTRE.getId()).
             addOptional(AMEntityRegistry.SUNBIRD.getId()).
-            addOptional(AMEntityRegistry.TOUCAN.getId());
+            addOptional(AMEntityRegistry.TOUCAN.getId()).
+            addOptional(AMEntityRegistry.BLUE_JAY.getId());
 
         this.tag(AnimalPenTags.WATER_MOB_CONTAINER_PICKABLE).
             addOptional(AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE.getId()).

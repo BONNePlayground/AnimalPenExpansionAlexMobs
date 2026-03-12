@@ -583,7 +583,29 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             List.of(this.generateFood(CustomIngredient.merge(
                 CustomIngredient.of(AMTagRegistry.INSECT_ITEMS),
                     CustomIngredient.of(AMItemRegistry.LOBSTER_TAIL.get()))),
-                this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.MUDSKIPPER_BUCKET.get(), 2)),
+                this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.MUDSKIPPER_BUCKET.get(), 2),
+                this.generateAmbientSound(AMSoundRegistry.MUDSKIPPER_WALK.get())),
+            AlexsMobs.MODID);
+
+        this.generateWithInteractions(cache,
+            AMEntityRegistry.SKUNK.get(),
+            List.of(this.generateFood(CustomIngredient.of(Items.SWEET_BERRIES)),
+                this.generateAmbientSound(AMSoundRegistry.SKUNK_IDLE.get())),
+            AlexsMobs.MODID);
+
+        this.generateWithInteractions(cache,
+            AMEntityRegistry.BANANA_SLUG.get(),
+            List.of(this.generateFood(CustomIngredient.of(Items.BROWN_MUSHROOM)),
+                AnimalInteractionBuilder.create("slug_slime_drop").
+                    lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/drop/slug_slime"), 320, true)).
+                    cooldown(new CooldownEntry.Randomized(12000, 24000)).
+                    build()),
+            AlexsMobs.MODID);
+
+        this.generateWithInteractions(cache,
+            AMEntityRegistry.BLUE_JAY.get(),
+            List.of(this.generateFood(CustomIngredient.of(AMTagRegistry.BLUE_JAY_FOODSTUFFS)),
+                this.generateAmbientSound(AMSoundRegistry.BLUE_JAY_IDLE.get())),
             AlexsMobs.MODID);
     }
 

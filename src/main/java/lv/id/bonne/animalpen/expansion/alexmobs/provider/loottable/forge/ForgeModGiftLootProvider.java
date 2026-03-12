@@ -88,5 +88,12 @@ public class ForgeModGiftLootProvider implements Consumer<BiConsumer<ResourceLoc
                 setRolls(ConstantValue.exactly(1)).
                 add(LootItem.lootTableItem(AMItemRegistry.ROADRUNNER_FEATHER.get())))
         );
+
+        consumer.accept(
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/drop/slug_slime"),
+            LootTable.lootTable().withPool(LootPool.lootPool().
+                setRolls(ConstantValue.exactly(1)).
+                add(LootItem.lootTableItem(AMItemRegistry.BANANA_SLUG_SLIME.get())))
+        );
     }
 }
