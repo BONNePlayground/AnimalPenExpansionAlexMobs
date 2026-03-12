@@ -63,7 +63,11 @@ public class ForgeModEntityTypeTagProvider extends EntityTypeTagsProvider
             addOptional(AMEntityRegistry.TASMANIAN_DEVIL.getId()).
             addOptional(AMEntityRegistry.TIGER.getId()).
             addOptional(AMEntityRegistry.TUSKLIN.getId()).
-            addOptional(AMEntityRegistry.WARPED_TOAD.getId());
+            addOptional(AMEntityRegistry.WARPED_TOAD.getId()).
+            addOptional(AMEntityRegistry.RAIN_FROG.getId()).
+            addOptional(AMEntityRegistry.RHINOCEROS.getId()).
+            addOptional(AMEntityRegistry.SUGAR_GLIDER.getId()).
+            addOptional(AMEntityRegistry.POTOO.getId());
 
         this.tag(AnimalPenTags.BIRD_CATCHER_PICKABLE).
             addOptional(AMEntityRegistry.BALD_EAGLE.getId()).

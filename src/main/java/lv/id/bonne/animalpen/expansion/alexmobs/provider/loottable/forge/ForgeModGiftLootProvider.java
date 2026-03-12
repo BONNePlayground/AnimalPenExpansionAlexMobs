@@ -26,35 +26,35 @@ public class ForgeModGiftLootProvider implements Consumer<BiConsumer<ResourceLoc
     public void accept(BiConsumer<ResourceLocation, LootTable.Builder> consumer)
     {
         consumer.accept(
-            ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/bucket/cockroach_egg"),
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/cockroach_egg"),
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(ConstantValue.exactly(1)).
                 add(LootItem.lootTableItem(AMItemRegistry.COCKROACH_OOTHECA.get())))
         );
 
         consumer.accept(
-            ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/bucket/crocodile_egg"),
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/crocodile_egg"),
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(UniformGenerator.between(1, 2)).
                 add(LootItem.lootTableItem(AMBlockRegistry.CROCODILE_EGG.get().asItem())))
         );
 
         consumer.accept(
-            ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/bucket/emu_egg"),
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/emu_egg"),
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(ConstantValue.exactly(1)).
                 add(LootItem.lootTableItem(AMItemRegistry.EMU_EGG.get())))
         );
 
         consumer.accept(
-            ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/shear/bison_fur"),
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/bison_fur"),
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(UniformGenerator.between(2, 4)).
                 add(LootItem.lootTableItem(AMItemRegistry.BISON_FUR.get())))
         );
 
         consumer.accept(
-            ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/shear/snapping_trutle"),
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/snapping_trutle"),
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(ConstantValue.exactly(1)).
                 add(LootItem.lootTableItem(AMItemRegistry.SPIKED_SCUTE.get()).setWeight(1)).
@@ -62,28 +62,28 @@ public class ForgeModGiftLootProvider implements Consumer<BiConsumer<ResourceLoc
         );
 
         consumer.accept(
-            ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/drop/snake_skin"),
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/drop/snake_skin"),
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(ConstantValue.exactly(1)).
                 add(LootItem.lootTableItem(AMItemRegistry.SHED_SNAKE_SKIN.get())))
         );
 
         consumer.accept(
-            ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/drop/moose_antler"),
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/drop/moose_antler"),
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(ConstantValue.exactly(1)).
                 add(LootItem.lootTableItem(AMItemRegistry.MOOSE_ANTLER.get())))
         );
 
         consumer.accept(
-            ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/bucket/mungal_spores"),
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/mungal_spores"),
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(ConstantValue.exactly(1)).
                 add(LootItem.lootTableItem(AMItemRegistry.MUNGAL_SPORES.get())))
         );
 
         consumer.accept(
-            ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/shear/roadrunner_feather"),
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/roadrunner_feather"),
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(ConstantValue.exactly(1)).
                 add(LootItem.lootTableItem(AMItemRegistry.ROADRUNNER_FEATHER.get())))
