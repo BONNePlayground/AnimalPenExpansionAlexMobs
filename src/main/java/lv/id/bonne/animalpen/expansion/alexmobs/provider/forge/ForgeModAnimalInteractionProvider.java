@@ -577,6 +577,14 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             List.of(this.generateFood(CustomIngredient.of(Items.DEAD_BUSH, Items.GRASS)),
                 this.generateAmbientSound(AMSoundRegistry.RHINOCEROS_IDLE.get())),
             AlexsMobs.MODID);
+
+        this.generateWithInteractions(cache,
+            AMEntityRegistry.MUDSKIPPER.get(),
+            List.of(this.generateFood(CustomIngredient.merge(
+                CustomIngredient.of(AMTagRegistry.INSECT_ITEMS),
+                    CustomIngredient.of(AMItemRegistry.LOBSTER_TAIL.get()))),
+                this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.MUDSKIPPER_BUCKET.get(), 2)),
+            AlexsMobs.MODID);
     }
 
     private final DataGenerator generator;
