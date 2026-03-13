@@ -22,7 +22,7 @@ public abstract class AlligatorSnappingTurtleMixin implements ShearStateAccessor
 
 
     @Override
-    public void setSheared(boolean sheared)
+    public void setShearedState(boolean sheared)
     {
         this.setMoss(sheared ? 0 : 10);
     }

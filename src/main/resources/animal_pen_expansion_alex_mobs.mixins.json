@@ -6,8 +6,7 @@
   "refmap": "animal_pen_data_packs.refmap.json",
   "mixins": [
     "AlligatorSnappingTurtleMixin",
-    "BisonMixin",
-    "InjectForgeSpawnEggs"
+    "BisonMixin"
   ],
   "client": [
   ],
