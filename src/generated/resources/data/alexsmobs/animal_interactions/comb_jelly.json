@@ -1,0 +1,30 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:comb_jelly",
+  "interactions": [
+    {
+      "redstone_signal": 1,
+      "text_lines": [
+        {
+          "result_item": [
+            "alexsmobs:comb_jelly_bucket"
+          ],
+          "visibility": "ready",
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.full_ready"
+        }
+      ],
+      "run_functions": [
+        {
+          "id": "animal_pen:bucketable_pickup"
+        }
+      ],
+      "id": "bucketable_pickup",
+      "items": [
+        "minecraft:water_bucket"
+      ]
+    }
+  ]
+}

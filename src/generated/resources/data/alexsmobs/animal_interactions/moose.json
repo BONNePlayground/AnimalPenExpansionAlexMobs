@@ -1,0 +1,93 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:moose",
+  "interactions": [
+    {
+      "redstone_signal": 1,
+      "cooldown": {
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000,
+        "type": "linear"
+      },
+      "text_lines": [
+        {
+          "result_item": [
+            "minecraft:dandelion"
+          ],
+          "visibility": "ready",
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.food_ready"
+        },
+        {
+          "result_item": [
+            "minecraft:dandelion"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.food_cooldown"
+        },
+        {
+          "result_item": [
+            "minecraft:dandelion"
+          ],
+          "visibility": "not_match",
+          "parameters": [
+            "2"
+          ],
+          "long_text": "display.animal_pen.requires_food"
+        }
+      ],
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "limit_to_stack": true,
+        "type": "consume"
+      },
+      "id": "feeding",
+      "items": [
+        "minecraft:dandelion"
+      ],
+      "conditions": [
+        {
+          "operator": ">=",
+          "value": 2,
+          "type": "amount"
+        }
+      ]
+    },
+    {
+      "finish_functions": [
+        {
+          "id": "animal_pen:drop_loot",
+          "key": "loot_table",
+          "value": "alexsmobsanimal_interactions/drop/moose_antler"
+        }
+      ],
+      "cooldown": {
+        "min": 168000,
+        "max": 240000,
+        "type": "random"
+      },
+      "id": "antler_drop"
+    },
+    {
+      "sound": "alexsmobs:moose_idle",
+      "cooldown": {
+        "min": 1200,
+        "max": 6000,
+        "type": "random"
+      },
+      "id": "ambient"
+    }
+  ]
+}
