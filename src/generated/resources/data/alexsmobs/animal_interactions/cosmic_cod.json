@@ -1,0 +1,95 @@
+{
+  "entity": "alexsmobs:cosmic_cod",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "feeding",
+      "items": [
+        "minecraft:seagrass",
+        "minecraft:kelp"
+      ],
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": 2
+        }
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "type": "consume",
+        "limit_to_stack": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000
+      },
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.food_ready",
+          "result_item": [
+            "minecraft:seagrass",
+            "minecraft:kelp"
+          ],
+          "short_text": "display.animal_pen.ready",
+          "visibility": "ready"
+        },
+        {
+          "long_text": "display.animal_pen.food_cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "result_item": [
+            "minecraft:seagrass",
+            "minecraft:kelp"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "visibility": "cooldown"
+        },
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "parameters": [
+            "2"
+          ],
+          "result_item": [
+            "minecraft:seagrass",
+            "minecraft:kelp"
+          ],
+          "visibility": "not_match"
+        }
+      ],
+      "redstone_signal": 1
+    },
+    {
+      "id": "bucketable_pickup",
+      "items": [
+        "minecraft:bucket"
+      ],
+      "run_functions": [
+        {
+          "id": "animal_pen:bucketable_pickup"
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.full_ready",
+          "result_item": [
+            "alexsmobs:cosmic_cod_bucket"
+          ],
+          "short_text": "display.animal_pen.ready",
+          "visibility": "ready"
+        }
+      ],
+      "redstone_signal": 2
+    }
+  ]
+}

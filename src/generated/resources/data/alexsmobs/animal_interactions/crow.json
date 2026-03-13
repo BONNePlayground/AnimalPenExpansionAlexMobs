@@ -1,0 +1,78 @@
+{
+  "entity": "alexsmobs:crow",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "feeding",
+      "items": [
+        "minecraft:pumpkin_seeds"
+      ],
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": 2
+        }
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "type": "consume",
+        "limit_to_stack": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000
+      },
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.food_ready",
+          "result_item": [
+            "minecraft:pumpkin_seeds"
+          ],
+          "short_text": "display.animal_pen.ready",
+          "visibility": "ready"
+        },
+        {
+          "long_text": "display.animal_pen.food_cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "result_item": [
+            "minecraft:pumpkin_seeds"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "visibility": "cooldown"
+        },
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "parameters": [
+            "2"
+          ],
+          "result_item": [
+            "minecraft:pumpkin_seeds"
+          ],
+          "visibility": "not_match"
+        }
+      ],
+      "redstone_signal": 1
+    },
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "max": 6000,
+        "min": 1200
+      },
+      "sound": "alexsmobs:crow_idle"
+    }
+  ]
+}

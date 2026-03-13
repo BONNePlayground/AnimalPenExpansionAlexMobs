@@ -1,0 +1,69 @@
+{
+  "entity": "alexsmobs:anteater",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "feeding",
+      "items": [
+        "alexsmobs:leafcutter_ant_pupa"
+      ],
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": 2
+        }
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "type": "consume",
+        "limit_to_stack": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000
+      },
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.food_ready",
+          "result_item": [
+            "alexsmobs:leafcutter_ant_pupa"
+          ],
+          "short_text": "display.animal_pen.ready",
+          "visibility": "ready"
+        },
+        {
+          "long_text": "display.animal_pen.food_cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "result_item": [
+            "alexsmobs:leafcutter_ant_pupa"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "visibility": "cooldown"
+        },
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "parameters": [
+            "2"
+          ],
+          "result_item": [
+            "alexsmobs:leafcutter_ant_pupa"
+          ],
+          "visibility": "not_match"
+        }
+      ],
+      "redstone_signal": 1
+    }
+  ]
+}
