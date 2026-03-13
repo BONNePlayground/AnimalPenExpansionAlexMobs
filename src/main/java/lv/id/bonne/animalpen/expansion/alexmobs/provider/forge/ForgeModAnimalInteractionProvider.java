@@ -588,7 +588,7 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             AMEntityRegistry.BANANA_SLUG.get(),
             List.of(this.generateFood(CustomIngredient.of(Items.BROWN_MUSHROOM)),
                 AnimalInteractionBuilder.create("slug_slime_drop").
-                    lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/drop/slug_slime"), 320, true)).
+                    finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + "animal_interactions/drop/slug_slime")).
                     cooldown(new CooldownEntry.Randomized(12000, 24000)).
                     build()),
             AlexsMobs.MODID);

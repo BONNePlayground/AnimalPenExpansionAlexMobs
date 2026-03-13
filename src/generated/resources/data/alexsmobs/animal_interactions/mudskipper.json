@@ -90,6 +90,15 @@
         }
       ],
       "redstone_signal": 2
+    },
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "max": 6000,
+        "min": 1200
+      },
+      "sound": "alexsmobs:mudskipper_walk"
     }
   ]
 }
