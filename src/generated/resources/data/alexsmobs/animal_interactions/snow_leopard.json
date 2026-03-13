@@ -1,0 +1,82 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:snow_leopard",
+  "interactions": [
+    {
+      "redstone_signal": 1,
+      "cooldown": {
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000,
+        "type": "linear"
+      },
+      "text_lines": [
+        {
+          "result_item": [
+            "alexsmobs:moose_ribs",
+            "alexsmobs:cooked_moose_ribs"
+          ],
+          "visibility": "ready",
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.food_ready"
+        },
+        {
+          "result_item": [
+            "alexsmobs:moose_ribs",
+            "alexsmobs:cooked_moose_ribs"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.food_cooldown"
+        },
+        {
+          "result_item": [
+            "alexsmobs:moose_ribs",
+            "alexsmobs:cooked_moose_ribs"
+          ],
+          "visibility": "not_match",
+          "parameters": [
+            "2"
+          ],
+          "long_text": "display.animal_pen.requires_food"
+        }
+      ],
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "limit_to_stack": true,
+        "type": "consume"
+      },
+      "id": "feeding",
+      "items": [
+        "alexsmobs:moose_ribs",
+        "alexsmobs:cooked_moose_ribs"
+      ],
+      "conditions": [
+        {
+          "operator": ">=",
+          "value": 2,
+          "type": "amount"
+        }
+      ]
+    },
+    {
+      "sound": "alexsmobs:snow_leopard_idle",
+      "cooldown": {
+        "min": 1200,
+        "max": 6000,
+        "type": "random"
+      },
+      "id": "ambient"
+    }
+  ]
+}

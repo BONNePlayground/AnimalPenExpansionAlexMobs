@@ -1,0 +1,104 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:platypus",
+  "interactions": [
+    {
+      "redstone_signal": 1,
+      "cooldown": {
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000,
+        "type": "linear"
+      },
+      "text_lines": [
+        {
+          "result_item": [
+            "alexsmobs:lobster_tail",
+            "alexsmobs:cooked_lobster_tail"
+          ],
+          "visibility": "ready",
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.food_ready"
+        },
+        {
+          "result_item": [
+            "alexsmobs:lobster_tail",
+            "alexsmobs:cooked_lobster_tail"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.food_cooldown"
+        },
+        {
+          "result_item": [
+            "alexsmobs:lobster_tail",
+            "alexsmobs:cooked_lobster_tail"
+          ],
+          "visibility": "not_match",
+          "parameters": [
+            "2"
+          ],
+          "long_text": "display.animal_pen.requires_food"
+        }
+      ],
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "limit_to_stack": true,
+        "type": "consume"
+      },
+      "id": "feeding",
+      "items": [
+        "alexsmobs:lobster_tail",
+        "alexsmobs:cooked_lobster_tail"
+      ],
+      "conditions": [
+        {
+          "operator": ">=",
+          "value": 2,
+          "type": "amount"
+        }
+      ]
+    },
+    {
+      "redstone_signal": 2,
+      "text_lines": [
+        {
+          "result_item": [
+            "alexsmobs:platypus_bucket"
+          ],
+          "visibility": "ready",
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.full_ready"
+        }
+      ],
+      "run_functions": [
+        {
+          "id": "animal_pen:bucketable_pickup"
+        }
+      ],
+      "id": "bucketable_pickup",
+      "items": [
+        "minecraft:water_bucket"
+      ]
+    },
+    {
+      "sound": "alexsmobs:platypus_idle",
+      "cooldown": {
+        "min": 1200,
+        "max": 6000,
+        "type": "random"
+      },
+      "id": "ambient"
+    }
+  ]
+}
