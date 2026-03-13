@@ -49,14 +49,6 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
     @Override
     public void run(HashCache cache) throws IOException
     {
-        super.run(cache);
-
-        this.generateAlexMobs(cache);
-    }
-
-
-    private void generateAlexMobs(HashCache cache) throws IOException
-    {
         Path basePath = this.generator.getOutputFolder().resolve("data").
             resolve(AlexsMobs.MODID).
             resolve("animal_interactions");
@@ -97,7 +89,7 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             AMEntityRegistry.ANACONDA.get(),
             List.of(this.generateFood(CustomIngredient.of(Items.CHICKEN, Items.COOKED_CHICKEN)),
                 AnimalInteractionBuilder.create("shed").
-                    lootEntry(LootEntry.of(ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/drop/snake_skin"), 320, true)).
+                    finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + ":animal_interactions/drop/snake_skin")).
                     cooldown(new CooldownEntry.Randomized(1000, 3000)).
                     build(),
                 this.generateAmbientSound(AMSoundRegistry.ANACONDA_SLITHER)),
@@ -431,7 +423,7 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             AMEntityRegistry.MOOSE.get(),
             List.of(this.generateFood(CustomIngredient.of(Items.DANDELION)),
                 AnimalInteractionBuilder.create("antler_drop").
-                    lootEntry(LootEntry.of(ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/drop/moose_antler"), 320, true)).
+                    finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + "animal_interactions/drop/moose_antler")).
                     cooldown(new CooldownEntry.Randomized(168000, 240000)).
                     build(),
                 this.generateAmbientSound(AMSoundRegistry.MOOSE_IDLE)),
