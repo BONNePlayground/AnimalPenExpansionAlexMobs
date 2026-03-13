@@ -5,25 +5,21 @@ import com.github.alexthe666.alexsmobs.AlexsMobs;
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
-import lv.id.bonne.animalpen.data.provider.ModBlockLootProvider;
-import net.minecraft.data.loot.BlockLoot;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.minecraftforge.registries.ForgeRegistries;
 
 
-public class ForgeModGiftLootProvider implements Consumer<BiConsumer<ResourceLocation, LootTable.Builder>>
+public class ForgeModGiftLootProvider implements LootTableSubProvider
 {
     @Override
-    public void accept(BiConsumer<ResourceLocation, LootTable.Builder> consumer)
+    public void generate(BiConsumer<ResourceLocation, LootTable.Builder> consumer)
     {
         consumer.accept(
             ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/cockroach_egg"),
