@@ -36,7 +36,7 @@ description='''${mod_description}'''
 
 [[dependencies."${mod_id}"]]
    modId="animal_pen"
-   versionRange="[2.3,)"
+   versionRange="[2.3.1,)"
    mandatory=true
    ordering="AFTER"
    side="BOTH"

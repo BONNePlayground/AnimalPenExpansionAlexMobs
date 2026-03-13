@@ -1,0 +1,134 @@
+{
+  "entity": "alexsmobs:bison",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "feeding",
+      "items": [
+        "minecraft:wheat"
+      ],
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": 2
+        }
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "type": "consume",
+        "limit_to_stack": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000
+      },
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.food_ready",
+          "result_item": [
+            "minecraft:wheat"
+          ],
+          "short_text": "display.animal_pen.ready",
+          "visibility": "ready"
+        },
+        {
+          "long_text": "display.animal_pen.food_cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "result_item": [
+            "minecraft:wheat"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "visibility": "cooldown"
+        },
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "parameters": [
+            "2"
+          ],
+          "result_item": [
+            "minecraft:wheat"
+          ],
+          "visibility": "not_match"
+        }
+      ],
+      "redstone_signal": 1
+    },
+    {
+      "id": "shearing",
+      "items": [
+        "minecraft:shears",
+        "#forge:shears",
+        "#c:shears"
+      ],
+      "consumer": {
+        "type": "damage",
+        "damage": 1
+      },
+      "loot": {
+        "drop_limit": 320,
+        "id": "alexsmobs:animal_interactions/shear/bison_fur",
+        "per_entity": true
+      },
+      "cooldown": {
+        "type": "static",
+        "base": 1200
+      },
+      "run_functions": [
+        {
+          "id": "animal_pen:mob_set_sheared",
+          "value": true
+        }
+      ],
+      "finish_functions": [
+        {
+          "id": "animal_pen:mob_set_sheared",
+          "value": false
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.full_ready",
+          "result_item": [
+            "alexsmobs:bison_fur"
+          ],
+          "short_text": "display.animal_pen.ready",
+          "visibility": "ready"
+        },
+        {
+          "long_text": "display.animal_pen.wool_cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "result_item": [
+            "alexsmobs:bison_fur"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "visibility": "cooldown"
+        }
+      ],
+      "sound": "minecraft:entity.sheep.shear",
+      "redstone_signal": 2
+    },
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "max": 6000,
+        "min": 1200
+      },
+      "sound": "alexsmobs:bison_idle"
+    }
+  ]
+}
