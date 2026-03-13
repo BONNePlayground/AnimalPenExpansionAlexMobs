@@ -35,6 +35,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
 
 
@@ -618,6 +619,45 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
                 AMEntityRegistry.BLUE_JAY.get(),
                 List.of(this.generateFood(CustomIngredient.of(AMTagRegistry.BLUE_JAY_FOODSTUFFS)),
                     this.generateAmbientSound(AMSoundRegistry.BLUE_JAY_IDLE.get())),
+                AlexsMobs.MODID));
+
+            futureList.add(this.generateWithInteractions(cache,
+                AMEntityRegistry.CAIMAN.get(),
+                List.of(this.generateFood(CustomIngredient.of(AMItemRegistry.RAW_CATFISH.get(), AMItemRegistry.COOKED_CATFISH.get())),
+                    AnimalInteractionBuilder.create("eggs").
+                        ingredient(CustomIngredient.of(Items.BUCKET)).
+                        lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID,
+                                "animal_interactions/bucket/caiman_egg"),
+                            320,
+                            true)).
+                        cooldown(new CooldownEntry.Linear(6000, -20, 200)).
+                        redstoneBit(2).
+                        textLines(TextEntry.ready("display.animal_pen.full_ready",
+                            CustomIngredient.of(AMBlockRegistry.CAIMAN_EGG.get()))).
+                        textLines(TextEntry.cooldown("display.animal_pen.egg_cooldown",
+                            CustomIngredient.of(AMBlockRegistry.CAIMAN_EGG.get()))).
+                        build(),
+                    this.generateAmbientSound(AMSoundRegistry.CAIMAN_IDLE.get())),
+                AlexsMobs.MODID));
+
+            futureList.add(this.generateWithInteractions(cache,
+                AMEntityRegistry.TRIOPS.get(),
+                List.of(this.generateFood(CustomIngredient.merge(CustomIngredient.of(Tags.Items.CROPS_CARROT),
+                        CustomIngredient.of(AMItemRegistry.MOSQUITO_LARVA.get()))),
+                    AnimalInteractionBuilder.create("eggs").
+                        ingredient(CustomIngredient.of(Items.BUCKET)).
+                        lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID,
+                                "animal_interactions/bucket/triops_egg"),
+                            320,
+                            true)).
+                        cooldown(new CooldownEntry.Linear(6000, -20, 200)).
+                        redstoneBit(2).
+                        textLines(TextEntry.ready("display.animal_pen.full_ready",
+                            CustomIngredient.of(AMBlockRegistry.TRIOPS_EGGS.get()))).
+                        textLines(TextEntry.cooldown("display.animal_pen.egg_cooldown",
+                            CustomIngredient.of(AMBlockRegistry.TRIOPS_EGGS.get()))).
+                        build(),
+                    this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.TRIOPS_BUCKET.get(), 3)),
                 AlexsMobs.MODID));
 
             return CompletableFuture.allOf(futureList.toArray(CompletableFuture[]::new));

@@ -139,6 +139,15 @@ public class AnimalPenExpansionAlexMobs
                     bird.flapAmount = 1f;
                 }
             });
+
+        AnimalPenMobAnimationsRegistry.AQUARIUM_ANIMATIONS.put(AMEntityRegistry.CAIMAN.get(),
+            mob -> {
+                if (mob instanceof EntityCaiman crocodile)
+                {
+                    crocodile.prevSwimProgress = 5;
+                    crocodile.swimProgress = 5;
+                }
+            });
     }
 
 

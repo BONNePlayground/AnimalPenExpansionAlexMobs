@@ -91,5 +91,19 @@ public class ForgeModGiftLootProvider implements LootTableSubProvider
                 setRolls(ConstantValue.exactly(1)).
                 add(LootItem.lootTableItem(AMItemRegistry.BANANA_SLUG_SLIME.get())))
         );
+
+        consumer.accept(
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/caiman_egg"),
+            LootTable.lootTable().withPool(LootPool.lootPool().
+                setRolls(UniformGenerator.between(1, 4)).
+                add(LootItem.lootTableItem(AMBlockRegistry.CAIMAN_EGG.get().asItem())))
+        );
+
+        consumer.accept(
+            ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/triops_egg"),
+            LootTable.lootTable().withPool(LootPool.lootPool().
+                setRolls(ConstantValue.exactly(1)).
+                add(LootItem.lootTableItem(AMBlockRegistry.TRIOPS_EGGS.get().asItem())))
+        );
     }
 }
