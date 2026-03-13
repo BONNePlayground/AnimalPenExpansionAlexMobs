@@ -187,6 +187,10 @@
     {
       "id": "alexsmobs:banana_slug",
       "required": false
+    },
+    {
+      "id": "alexsmobs:caiman",
+      "required": false
     }
   ]
 }

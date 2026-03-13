@@ -667,9 +667,7 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             return CompletableFuture.allOf(futureList.toArray(CompletableFuture[]::new));
         });
 
-        this.removeCustomOrder();
-
-        return future;
+        return future.whenComplete(((o, throwable) -> this.removeCustomOrder()));
     }
 
 
