@@ -1,118 +1,118 @@
 {
+  "entity": "alexsmobs:mungus",
   "required_mods": [
     "alexsmobs"
   ],
-  "entity": "alexsmobs:mungus",
   "interactions": [
     {
-      "redstone_signal": 1,
-      "cooldown": {
-        "base": 1160,
-        "delta": 20,
-        "limit": 6000,
-        "type": "linear"
-      },
-      "text_lines": [
-        {
-          "result_item": [
-            "alexsmobs:mungal_spores"
-          ],
-          "visibility": "ready",
-          "short_text": "display.animal_pen.ready",
-          "long_text": "display.animal_pen.food_ready"
-        },
-        {
-          "result_item": [
-            "alexsmobs:mungal_spores"
-          ],
-          "visibility": "cooldown",
-          "parameters": [
-            "[cooldown]"
-          ],
-          "short_text": "display.animal_pen.cooldown",
-          "long_text": "display.animal_pen.food_cooldown"
-        },
-        {
-          "result_item": [
-            "alexsmobs:mungal_spores"
-          ],
-          "visibility": "not_match",
-          "parameters": [
-            "2"
-          ],
-          "long_text": "display.animal_pen.requires_food"
-        }
-      ],
-      "run_functions": [
-        {
-          "id": "animal_pen:feeding"
-        }
-      ],
-      "even_entity_count": true,
-      "consumer": {
-        "limit_to_stack": true,
-        "type": "consume"
-      },
       "id": "feeding",
       "items": [
         "alexsmobs:mungal_spores"
       ],
       "conditions": [
         {
+          "type": "amount",
           "operator": ">=",
-          "value": 2,
-          "type": "amount"
+          "value": 2
         }
-      ]
-    },
-    {
-      "sound": "minecraft:entity.chicken.egg",
-      "redstone_signal": 2,
-      "cooldown": {
-        "base": 24000,
-        "delta": -20,
-        "limit": 200,
-        "type": "linear"
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "type": "consume",
+        "limit_to_stack": true
       },
+      "cooldown": {
+        "type": "linear",
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000
+      },
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
       "text_lines": [
         {
+          "long_text": "display.animal_pen.food_ready",
           "result_item": [
             "alexsmobs:mungal_spores"
           ],
-          "visibility": "ready",
           "short_text": "display.animal_pen.ready",
-          "long_text": "display.animal_pen.full_ready"
+          "visibility": "ready"
         },
         {
-          "result_item": [
-            "alexsmobs:mungal_spores"
-          ],
-          "visibility": "cooldown",
+          "long_text": "display.animal_pen.food_cooldown",
           "parameters": [
             "[cooldown]"
           ],
+          "result_item": [
+            "alexsmobs:mungal_spores"
+          ],
           "short_text": "display.animal_pen.cooldown",
-          "long_text": "display.animal_pen.egg_cooldown"
+          "visibility": "cooldown"
+        },
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "parameters": [
+            "2"
+          ],
+          "result_item": [
+            "alexsmobs:mungal_spores"
+          ],
+          "visibility": "not_match"
         }
       ],
-      "loot": {
-        "id": "alexsmobs:animal_interactions/bucket/mungal_spores",
-        "drop_limit": 40,
-        "per_entity": true
-      },
+      "redstone_signal": 1
+    },
+    {
       "id": "eggs",
       "items": [
         "minecraft:bucket"
-      ]
+      ],
+      "loot": {
+        "drop_limit": 40,
+        "id": "alexsmobs:animal_interactions/bucket/mungal_spores",
+        "per_entity": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 24000,
+        "delta": -20,
+        "limit": 200
+      },
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.full_ready",
+          "result_item": [
+            "alexsmobs:mungal_spores"
+          ],
+          "short_text": "display.animal_pen.ready",
+          "visibility": "ready"
+        },
+        {
+          "long_text": "display.animal_pen.egg_cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "result_item": [
+            "alexsmobs:mungal_spores"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "visibility": "cooldown"
+        }
+      ],
+      "sound": "minecraft:entity.chicken.egg",
+      "redstone_signal": 2
     },
     {
-      "sound": "alexsmobs:mungus_idle",
+      "id": "ambient",
       "cooldown": {
-        "min": 1200,
+        "type": "random",
         "max": 6000,
-        "type": "random"
+        "min": 1200
       },
-      "id": "ambient"
+      "sound": "alexsmobs:mungus_idle"
     }
   ]
 }

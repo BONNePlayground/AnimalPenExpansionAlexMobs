@@ -1,17 +1,17 @@
 {
+  "entity": "alexsmobs:sunbird",
   "required_mods": [
     "alexsmobs"
   ],
-  "entity": "alexsmobs:sunbird",
   "interactions": [
     {
-      "sound": "alexsmobs:sunbird_idle",
+      "id": "ambient",
       "cooldown": {
-        "min": 1200,
+        "type": "random",
         "max": 6000,
-        "type": "random"
+        "min": 1200
       },
-      "id": "ambient"
+      "sound": "alexsmobs:sunbird_idle"
     }
   ]
 }

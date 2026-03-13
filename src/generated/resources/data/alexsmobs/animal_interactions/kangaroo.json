@@ -1,61 +1,10 @@
 {
+  "entity": "alexsmobs:kangaroo",
   "required_mods": [
     "alexsmobs"
   ],
-  "entity": "alexsmobs:kangaroo",
   "interactions": [
     {
-      "redstone_signal": 1,
-      "cooldown": {
-        "base": 1160,
-        "delta": 20,
-        "limit": 6000,
-        "type": "linear"
-      },
-      "text_lines": [
-        {
-          "result_item": [
-            "minecraft:dead_bush",
-            "minecraft:grass"
-          ],
-          "visibility": "ready",
-          "short_text": "display.animal_pen.ready",
-          "long_text": "display.animal_pen.food_ready"
-        },
-        {
-          "result_item": [
-            "minecraft:dead_bush",
-            "minecraft:grass"
-          ],
-          "visibility": "cooldown",
-          "parameters": [
-            "[cooldown]"
-          ],
-          "short_text": "display.animal_pen.cooldown",
-          "long_text": "display.animal_pen.food_cooldown"
-        },
-        {
-          "result_item": [
-            "minecraft:dead_bush",
-            "minecraft:grass"
-          ],
-          "visibility": "not_match",
-          "parameters": [
-            "2"
-          ],
-          "long_text": "display.animal_pen.requires_food"
-        }
-      ],
-      "run_functions": [
-        {
-          "id": "animal_pen:feeding"
-        }
-      ],
-      "even_entity_count": true,
-      "consumer": {
-        "limit_to_stack": true,
-        "type": "consume"
-      },
       "id": "feeding",
       "items": [
         "minecraft:dead_bush",
@@ -63,20 +12,71 @@
       ],
       "conditions": [
         {
+          "type": "amount",
           "operator": ">=",
-          "value": 2,
-          "type": "amount"
+          "value": 2
         }
-      ]
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "type": "consume",
+        "limit_to_stack": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000
+      },
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.food_ready",
+          "result_item": [
+            "minecraft:dead_bush",
+            "minecraft:grass"
+          ],
+          "short_text": "display.animal_pen.ready",
+          "visibility": "ready"
+        },
+        {
+          "long_text": "display.animal_pen.food_cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "result_item": [
+            "minecraft:dead_bush",
+            "minecraft:grass"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "visibility": "cooldown"
+        },
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "parameters": [
+            "2"
+          ],
+          "result_item": [
+            "minecraft:dead_bush",
+            "minecraft:grass"
+          ],
+          "visibility": "not_match"
+        }
+      ],
+      "redstone_signal": 1
     },
     {
-      "sound": "alexsmobs:kangaroo_idle",
+      "id": "ambient",
       "cooldown": {
-        "min": 1200,
+        "type": "random",
         "max": 6000,
-        "type": "random"
+        "min": 1200
       },
-      "id": "ambient"
+      "sound": "alexsmobs:kangaroo_idle"
     }
   ]
 }

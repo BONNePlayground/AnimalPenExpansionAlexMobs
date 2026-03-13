@@ -1,17 +1,17 @@
 {
+  "entity": "alexsmobs:shoebill",
   "required_mods": [
     "alexsmobs"
   ],
-  "entity": "alexsmobs:shoebill",
   "interactions": [
     {
-      "sound": "alexsmobs:shoebill_hurt",
+      "id": "ambient",
       "cooldown": {
-        "min": 1200,
+        "type": "random",
         "max": 6000,
-        "type": "random"
+        "min": 1200
       },
-      "id": "ambient"
+      "sound": "alexsmobs:shoebill_hurt"
     }
   ]
 }
