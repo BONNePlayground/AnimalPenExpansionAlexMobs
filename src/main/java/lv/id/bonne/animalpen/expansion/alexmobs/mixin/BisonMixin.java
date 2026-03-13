@@ -18,5 +18,12 @@ import lv.id.bonne.animalpen.processing.function.api.ShearStateAccessor;
 public abstract class BisonMixin implements ShearStateAccessor
 {
     @Shadow
-    public abstract void setSheared(boolean sheared);
+    public abstract void setSheared(boolean b);
+
+
+    @Override
+    public void setShearedState(boolean sheared)
+    {
+        this.setSheared(sheared);
+    }
 }

@@ -14,9 +14,9 @@ import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
 import java.io.IOException;
-import java.nio.file.Path;
 import java.util.List;
 
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import lv.id.bonne.animalpen.data.provider.AnimalInteractionProvider;
 import lv.id.bonne.animalpen.interaction.cooldown.CooldownEntry;
 import lv.id.bonne.animalpen.interaction.function.FunctionKey;
@@ -29,6 +29,7 @@ import lv.id.bonne.animalpen.registries.AnimalPenFunctionRegistry;
 import lv.id.bonne.animalpen.registries.AnimalPenTags;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataGenerator;
+import net.minecraft.data.DataProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
@@ -42,23 +43,13 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
     public ForgeModAnimalInteractionProvider(DataGenerator generator)
     {
         super(generator);
-        this.generator = generator;
     }
 
 
     @Override
     public void run(CachedOutput cache) throws IOException
     {
-        super.run(cache);
-        this.generateAlexMobs(cache);
-    }
-
-
-    private void generateAlexMobs(CachedOutput cache) throws IOException
-    {
-        Path basePath = this.generator.getOutputFolder().resolve("data").
-            resolve(AlexsMobs.MODID).
-            resolve("animal_interactions");
+        this.injectCustomOrder();
 
         // Meat items for eaters.
         Item[] meat = ForgeRegistries.ITEMS.getValues().stream().
@@ -94,7 +85,7 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             AMEntityRegistry.ANACONDA.get(),
             List.of(this.generateFood(CustomIngredient.of(Items.CHICKEN, Items.COOKED_CHICKEN)),
                 AnimalInteractionBuilder.create("shed").
-                    lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/drop/snake_skin"), 320, true)).
+                    finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + ":animal_interactions/drop/snake_skin")).
                     cooldown(new CooldownEntry.Randomized(1000, 3000)).
                     build(),
                 this.generateAmbientSound(AMSoundRegistry.ANACONDA_SLITHER.get())),
@@ -388,7 +379,7 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             AMEntityRegistry.MOOSE.get(),
             List.of(this.generateFood(CustomIngredient.of(Items.DANDELION)),
                 AnimalInteractionBuilder.create("antler_drop").
-                    lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/drop/moose_antler"), 320, true)).
+                    finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + "animal_interactions/drop/moose_antler")).
                     cooldown(new CooldownEntry.Randomized(168000, 240000)).
                     build(),
                 this.generateAmbientSound(AMSoundRegistry.MOOSE_IDLE.get())),
@@ -607,7 +598,52 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             List.of(this.generateFood(CustomIngredient.of(AMTagRegistry.BLUE_JAY_FOODSTUFFS)),
                 this.generateAmbientSound(AMSoundRegistry.BLUE_JAY_IDLE.get())),
             AlexsMobs.MODID);
+
+        this.removeCustomOrder();
     }
 
-    private final DataGenerator generator;
+
+    private void injectCustomOrder()
+    {
+        Object2IntOpenHashMap<String> map =
+            (Object2IntOpenHashMap<String>) DataProvider.FIXED_ORDER_FIELDS;
+
+        map.put("id", 2);
+        map.put("items", 3);
+        map.put("conditions", 4);
+        map.put("even_entity_count", 5);
+        map.put("consumer", 6);
+        map.put("loot", 7);
+        map.put("cooldown", 8);
+        map.put("run_functions", 9);
+        map.put("finish_functions", 10);
+        map.put("text_lines", 11);
+        map.put("sound", 12);
+        map.put("redstone_signal", 13);
+        map.put("entity", 14);
+        map.put("required_mods", 15);
+        map.put("interactions", 16);
+    }
+
+    private void removeCustomOrder()
+    {
+        Object2IntOpenHashMap<String> map =
+            (Object2IntOpenHashMap<String>) DataProvider.FIXED_ORDER_FIELDS;
+
+        map.remove("id", 2);
+        map.remove("items", 3);
+        map.remove("conditions", 4);
+        map.remove("even_entity_count", 5);
+        map.remove("consumer", 6);
+        map.remove("loot", 7);
+        map.remove("cooldown", 8);
+        map.remove("run_functions", 9);
+        map.remove("finish_functions", 10);
+        map.remove("text_lines", 11);
+        map.remove("sound", 12);
+        map.remove("redstone_signal", 13);
+        map.remove("entity", 14);
+        map.remove("required_mods", 15);
+        map.remove("interactions", 16);
+    }
 }
