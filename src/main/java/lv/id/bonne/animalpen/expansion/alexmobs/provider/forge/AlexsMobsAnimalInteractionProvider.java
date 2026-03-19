@@ -41,9 +41,9 @@ import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
 
 
-public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
+public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvider
 {
-    public ForgeModAnimalInteractionProvider(PackOutput generator,
+    public AlexsMobsAnimalInteractionProvider(PackOutput generator,
         CompletableFuture<HolderLookup.Provider> lookupProvider)
     {
         super(generator, lookupProvider);

@@ -23,7 +23,7 @@ public class ForgeModDataGen
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
         generator.addProvider(event.includeServer(),
-            new ForgeModAnimalInteractionProvider(packOutput, lookupProvider));
+            new AlexsMobsAnimalInteractionProvider(packOutput, lookupProvider));
 
         generator.addProvider(event.includeServer(),
             new ForgeModEntityTypeTagProvider(packOutput,
