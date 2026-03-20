@@ -16,7 +16,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 
-public class ForgeModGiftLootProvider implements LootTableSubProvider
+public class AlexsMobsGiftLootProvider implements LootTableSubProvider
 {
     @Override
     public void generate(BiConsumer<ResourceLocation, LootTable.Builder> consumer)
