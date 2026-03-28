@@ -132,7 +132,6 @@ dependencies {
     implementation fg.deobf("curse.maven:animal-pens-1206722:${animal_pens_version}")
 
     implementation fg.deobf("curse.maven:alexs-mobs-426558:${alexs_mobs_version}")
-    implementation fg.deobf("curse.maven:alexs-caves-924854:${alexs_caves_version}")
     implementation fg.deobf("curse.maven:citadel-331936:${citadel_version}")
 
     // compile against the JEI API but do not include it at runtime
