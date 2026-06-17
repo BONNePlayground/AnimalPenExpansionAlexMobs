@@ -8,8 +8,8 @@
       "id": "ambient",
       "cooldown": {
         "type": "random",
-        "max": 6000,
-        "min": 1200
+        "min": 1200,
+        "max": 6000
       },
       "sound": "alexsmobs:shoebill_hurt"
     }

@@ -1,5 +1,4 @@
 {
-  "replace": false,
   "values": [
     {
       "id": "alexsmobs:alligator_snapping_turtle",
@@ -159,6 +158,26 @@
     },
     {
       "id": "alexsmobs:warped_toad",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:rain_frog",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:rhinoceros",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:sugar_glider",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:potoo",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:mudskipper",
       "required": false
     }
   ]
