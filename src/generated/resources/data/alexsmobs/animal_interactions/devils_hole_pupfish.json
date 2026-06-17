@@ -17,6 +17,11 @@
           "type": "amount",
           "operator": ">=",
           "value": 2
+        },
+        {
+          "type": "amount",
+          "operator": "<",
+          "value": -1
         }
       ],
       "even_entity_count": true,
@@ -37,6 +42,7 @@
       ],
       "text_lines": [
         {
+          "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.food_ready",
           "result_item": [
             "minecraft:moss_block",
@@ -44,38 +50,83 @@
             "minecraft:mossy_cobblestone",
             "minecraft:mossy_stone_bricks"
           ],
-          "short_text": "display.animal_pen.ready",
           "visibility": "ready"
         },
         {
+          "short_text": "display.animal_pen.cooldown",
           "long_text": "display.animal_pen.food_cooldown",
+          "result_item": [
+            "minecraft:moss_block",
+            "minecraft:moss_carpet",
+            "minecraft:mossy_cobblestone",
+            "minecraft:mossy_stone_bricks"
+          ],
+          "visibility": "cooldown",
           "parameters": [
             "[cooldown]"
-          ],
-          "result_item": [
-            "minecraft:moss_block",
-            "minecraft:moss_carpet",
-            "minecraft:mossy_cobblestone",
-            "minecraft:mossy_stone_bricks"
-          ],
-          "short_text": "display.animal_pen.cooldown",
-          "visibility": "cooldown"
-        },
-        {
-          "long_text": "display.animal_pen.requires_food",
-          "parameters": [
-            "2"
-          ],
-          "result_item": [
-            "minecraft:moss_block",
-            "minecraft:moss_carpet",
-            "minecraft:mossy_cobblestone",
-            "minecraft:mossy_stone_bricks"
-          ],
-          "visibility": "not_match"
+          ]
         }
       ],
       "redstone_signal": 1
+    },
+    {
+      "id": "feeding_not_enough",
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": "<",
+          "value": 2
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "main_item": [
+            "minecraft:moss_block",
+            "minecraft:moss_carpet",
+            "minecraft:mossy_cobblestone",
+            "minecraft:mossy_stone_bricks"
+          ],
+          "result_item": [
+            "minecraft:moss_block",
+            "minecraft:moss_carpet",
+            "minecraft:mossy_cobblestone",
+            "minecraft:mossy_stone_bricks"
+          ],
+          "visibility": "on_match",
+          "parameters": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feeding_max_reached",
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": -1
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.reached_max",
+          "main_item": [
+            "minecraft:moss_block",
+            "minecraft:moss_carpet",
+            "minecraft:mossy_cobblestone",
+            "minecraft:mossy_stone_bricks"
+          ],
+          "result_item": [
+            "minecraft:moss_block",
+            "minecraft:moss_carpet",
+            "minecraft:mossy_cobblestone",
+            "minecraft:mossy_stone_bricks"
+          ],
+          "visibility": "on_match"
+        }
+      ]
     },
     {
       "id": "bucketable_pickup",
@@ -89,11 +140,11 @@
       ],
       "text_lines": [
         {
+          "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.full_ready",
           "result_item": [
             "alexsmobs:devils_hole_pupfish_bucket"
           ],
-          "short_text": "display.animal_pen.ready",
           "visibility": "ready"
         }
       ],

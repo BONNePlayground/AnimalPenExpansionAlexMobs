@@ -2,7 +2,6 @@
   "type": "minecraft:gift",
   "pools": [
     {
-      "rolls": 1.0,
       "bonus_rolls": 0.0,
       "entries": [
         {
@@ -11,10 +10,11 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 9,
-          "name": "minecraft:seagrass"
+          "name": "minecraft:seagrass",
+          "weight": 9
         }
-      ]
+      ],
+      "rolls": 1.0
     }
   ]
 }

@@ -16,6 +16,11 @@
           "type": "amount",
           "operator": ">=",
           "value": 2
+        },
+        {
+          "type": "amount",
+          "operator": "<",
+          "value": -1
         }
       ],
       "even_entity_count": true,
@@ -36,42 +41,85 @@
       ],
       "text_lines": [
         {
+          "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.food_ready",
           "result_item": [
             "minecraft:apple",
             "minecraft:grass",
             "#minecraft:leaves"
           ],
-          "short_text": "display.animal_pen.ready",
           "visibility": "ready"
         },
         {
+          "short_text": "display.animal_pen.cooldown",
           "long_text": "display.animal_pen.food_cooldown",
+          "result_item": [
+            "minecraft:apple",
+            "minecraft:grass",
+            "#minecraft:leaves"
+          ],
+          "visibility": "cooldown",
           "parameters": [
             "[cooldown]"
-          ],
-          "result_item": [
-            "minecraft:apple",
-            "minecraft:grass",
-            "#minecraft:leaves"
-          ],
-          "short_text": "display.animal_pen.cooldown",
-          "visibility": "cooldown"
-        },
-        {
-          "long_text": "display.animal_pen.requires_food",
-          "parameters": [
-            "2"
-          ],
-          "result_item": [
-            "minecraft:apple",
-            "minecraft:grass",
-            "#minecraft:leaves"
-          ],
-          "visibility": "not_match"
+          ]
         }
       ],
       "redstone_signal": 1
+    },
+    {
+      "id": "feeding_not_enough",
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": "<",
+          "value": 2
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "main_item": [
+            "minecraft:apple",
+            "minecraft:grass",
+            "#minecraft:leaves"
+          ],
+          "result_item": [
+            "minecraft:apple",
+            "minecraft:grass",
+            "#minecraft:leaves"
+          ],
+          "visibility": "on_match",
+          "parameters": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feeding_max_reached",
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": -1
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.reached_max",
+          "main_item": [
+            "minecraft:apple",
+            "minecraft:grass",
+            "#minecraft:leaves"
+          ],
+          "result_item": [
+            "minecraft:apple",
+            "minecraft:grass",
+            "#minecraft:leaves"
+          ],
+          "visibility": "on_match"
+        }
+      ]
     },
     {
       "id": "eggs",
@@ -79,8 +127,8 @@
         "minecraft:bucket"
       ],
       "loot": {
-        "drop_limit": 40,
         "id": "alexsmobs:animal_interactions/bucket/emu_egg",
+        "drop_limit": 40,
         "per_entity": true
       },
       "cooldown": {
@@ -91,23 +139,23 @@
       },
       "text_lines": [
         {
+          "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.full_ready",
           "result_item": [
             "alexsmobs:emu_egg"
           ],
-          "short_text": "display.animal_pen.ready",
           "visibility": "ready"
         },
         {
+          "short_text": "display.animal_pen.cooldown",
           "long_text": "display.animal_pen.egg_cooldown",
-          "parameters": [
-            "[cooldown]"
-          ],
           "result_item": [
             "alexsmobs:emu_egg"
           ],
-          "short_text": "display.animal_pen.cooldown",
-          "visibility": "cooldown"
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ]
         }
       ],
       "sound": "minecraft:entity.chicken.egg",
@@ -117,8 +165,8 @@
       "id": "ambient",
       "cooldown": {
         "type": "random",
-        "max": 6000,
-        "min": 1200
+        "min": 1200,
+        "max": 6000
       },
       "sound": "alexsmobs:emu_idle"
     }

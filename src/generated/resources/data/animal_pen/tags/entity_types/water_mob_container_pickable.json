@@ -1,5 +1,4 @@
 {
-  "replace": false,
   "values": [
     {
       "id": "alexsmobs:alligator_snapping_turtle",
@@ -75,6 +74,10 @@
     },
     {
       "id": "alexsmobs:terrapin",
+      "required": false
+    },
+    {
+      "id": "alexsmobs:mudskipper",
       "required": false
     }
   ]

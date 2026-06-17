@@ -16,11 +16,11 @@
       ],
       "text_lines": [
         {
+          "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.full_ready",
           "result_item": [
             "alexsmobs:comb_jelly_bucket"
           ],
-          "short_text": "display.animal_pen.ready",
           "visibility": "ready"
         }
       ],
