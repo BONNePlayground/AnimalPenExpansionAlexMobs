@@ -31,16 +31,6 @@
           ],
           "short_text": "display.animal_pen.cooldown",
           "long_text": "display.animal_pen.food_cooldown"
-        },
-        {
-          "result_item": [
-            "minecraft:wheat"
-          ],
-          "visibility": "not_match",
-          "parameters": [
-            "2"
-          ],
-          "long_text": "display.animal_pen.requires_food"
         }
       ],
       "run_functions": [
@@ -61,6 +51,58 @@
         {
           "operator": ">=",
           "value": 2,
+          "type": "amount"
+        },
+        {
+          "operator": "<",
+          "value": -1,
+          "type": "amount"
+        }
+      ]
+    },
+    {
+      "text_lines": [
+        {
+          "result_item": [
+            "minecraft:wheat"
+          ],
+          "visibility": "on_match",
+          "parameters": [
+            "2"
+          ],
+          "long_text": "display.animal_pen.requires_food",
+          "main_item": [
+            "minecraft:wheat"
+          ]
+        }
+      ],
+      "id": "feeding_not_enough",
+      "conditions": [
+        {
+          "operator": "<",
+          "value": 2,
+          "type": "amount"
+        }
+      ]
+    },
+    {
+      "text_lines": [
+        {
+          "result_item": [
+            "minecraft:wheat"
+          ],
+          "visibility": "on_match",
+          "long_text": "display.animal_pen.reached_max",
+          "main_item": [
+            "minecraft:wheat"
+          ]
+        }
+      ],
+      "id": "feeding_max_reached",
+      "conditions": [
+        {
+          "operator": ">=",
+          "value": -1,
           "type": "amount"
         }
       ]
