@@ -14,6 +14,11 @@
           "type": "amount",
           "operator": ">=",
           "value": 2
+        },
+        {
+          "type": "amount",
+          "operator": "<",
+          "value": -1
         }
       ],
       "even_entity_count": true,
@@ -34,36 +39,73 @@
       ],
       "text_lines": [
         {
+          "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.food_ready",
           "result_item": [
             "minecraft:tropical_fish"
           ],
-          "short_text": "display.animal_pen.ready",
           "visibility": "ready"
         },
         {
+          "short_text": "display.animal_pen.cooldown",
           "long_text": "display.animal_pen.food_cooldown",
+          "result_item": [
+            "minecraft:tropical_fish"
+          ],
+          "visibility": "cooldown",
           "parameters": [
             "[cooldown]"
-          ],
-          "result_item": [
-            "minecraft:tropical_fish"
-          ],
-          "short_text": "display.animal_pen.cooldown",
-          "visibility": "cooldown"
-        },
-        {
-          "long_text": "display.animal_pen.requires_food",
-          "parameters": [
-            "2"
-          ],
-          "result_item": [
-            "minecraft:tropical_fish"
-          ],
-          "visibility": "not_match"
+          ]
         }
       ],
       "redstone_signal": 1
+    },
+    {
+      "id": "feeding_not_enough",
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": "<",
+          "value": 2
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "main_item": [
+            "minecraft:tropical_fish"
+          ],
+          "result_item": [
+            "minecraft:tropical_fish"
+          ],
+          "visibility": "on_match",
+          "parameters": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feeding_max_reached",
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": -1
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.reached_max",
+          "main_item": [
+            "minecraft:tropical_fish"
+          ],
+          "result_item": [
+            "minecraft:tropical_fish"
+          ],
+          "visibility": "on_match"
+        }
+      ]
     },
     {
       "id": "bucketable_pickup",
@@ -77,11 +119,11 @@
       ],
       "text_lines": [
         {
+          "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.full_ready",
           "result_item": [
             "alexsmobs:mimic_octopus_bucket"
           ],
-          "short_text": "display.animal_pen.ready",
           "visibility": "ready"
         }
       ],
@@ -91,8 +133,8 @@
       "id": "ambient",
       "cooldown": {
         "type": "random",
-        "max": 6000,
-        "min": 1200
+        "min": 1200,
+        "max": 6000
       },
       "sound": "alexsmobs:mimic_octopus_idle"
     }

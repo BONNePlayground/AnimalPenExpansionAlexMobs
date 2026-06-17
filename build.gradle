@@ -180,3 +180,46 @@ tasks.named('jar', Jar).configure {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
+
+
+tasks.register("generateDatapack", Zip) {
+    group       = "mod"
+    description = "Assembles a standalone datapack from the mod's data-driven files."
+
+    def mcmeta = """
+{
+  "pack": {
+    "pack_format": 9,
+    "description": "${mod_name} data pack v${mod_version}"
+  }
+}
+""".stripIndent().strip()
+
+    // Declare the meta dir as a provider — resolved lazily, no doFirst needed
+    def metaDir = layout.buildDirectory.dir("tmp/datapack-meta")
+
+    // Write the file using a task input property so it's cache-safe
+    inputs.property("mcmeta", mcmeta)
+
+    doFirst {
+        def dir = metaDir.get().asFile
+        dir.mkdirs()
+        new File(dir, "pack.mcmeta").text = mcmeta
+    }
+
+    from("src/generated/resources") {
+        include "data/**"
+    }
+
+    // Wire the provider directly — Gradle resolves it at execution time
+    from(metaDir) {
+        include "pack.mcmeta"
+    }
+
+    archiveFileName      = "${mod_id}-datapack-${mod_version}.zip"
+    destinationDirectory = layout.buildDirectory.dir("datapack")
+    preserveFileTimestamps = false
+    reproducibleFileOrder  = true
+}
+
+tasks.named("build") { dependsOn("generateDatapack") }
