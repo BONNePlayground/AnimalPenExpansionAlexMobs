@@ -219,7 +219,7 @@ tasks.register("generateDatapack", Zip) {
     def mcmeta = """
 {
   "pack": {
-    "pack_format": 48,
+    "pack_format": 9,
     "description": "${mod_name} data pack v${mod_version}"
   }
 }
