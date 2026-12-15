@@ -15,7 +15,6 @@ import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
 import java.io.IOException;
 import java.util.List;
-import java.util.stream.Stream;
 
 import lv.id.bonne.animalpen.data.provider.AnimalInteractionProvider;
 import lv.id.bonne.animalpen.interaction.cooldown.CooldownEntry;
@@ -23,6 +22,7 @@ import lv.id.bonne.animalpen.interaction.function.FunctionKey;
 import lv.id.bonne.animalpen.interaction.ingredient.ConsumerEntry;
 import lv.id.bonne.animalpen.interaction.ingredient.CustomIngredient;
 import lv.id.bonne.animalpen.interaction.loot.LootEntry;
+import lv.id.bonne.animalpen.interaction.model.AnimalInteraction;
 import lv.id.bonne.animalpen.interaction.model.AnimalInteractionBuilder;
 import lv.id.bonne.animalpen.interaction.textentry.TextEntry;
 import lv.id.bonne.animalpen.registries.AnimalPenFunctionRegistry;
@@ -30,8 +30,10 @@ import lv.id.bonne.animalpen.registries.AnimalPenTags;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -48,6 +50,21 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
     @Override
     public void generateData(CachedOutput cache) throws IOException
     {
+        this.generateAlexsMobs((entityType, interactionName, interactions) ->
+            this.generateInteractionsPerInteractionName(cache,
+                entityType,
+                interactionName,
+                interactions,
+                AlexsMobs.MODID));
+    }
+
+
+    /**
+     * Generates interactions for all Alex's Mobs animals. Each interaction is written into its own
+     * `<entity>/<interaction>.json` file.
+     */
+    private void generateAlexsMobs(InteractionWriter writer) throws IOException
+    {
         // Meat items for eaters.
         Item[] meat = ForgeRegistries.ITEMS.getValues().stream().
             filter(Item::isEdible).
@@ -56,544 +73,549 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             filter(item -> item != Items.ROTTEN_FLESH).
             toArray(Item[]::new);
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.COD)).stream(),
-                Stream.of(AnimalInteractionBuilder.create("shearing").
-                        ingredient(CustomIngredient.merge(CustomIngredient.of(Items.SHEARS),
-                            CustomIngredient.of(AnimalPenTags.FORGE_SHEARS),
-                            CustomIngredient.of(AnimalPenTags.COMMON_SHEARS))).
-                        lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/snapping_trutle"), 320, true)).
-                        consume(new ConsumerEntry.Damage(1)).
-                        cooldown(new CooldownEntry.Static(1200)).
-                        sound(SoundEvents.SHEEP_SHEAR.getLocation()).
-                        redstoneBit(2).
-                        runFunctions(FunctionKey.of(AnimalPenFunctionRegistry.MOB_SET_SHEARED.get(), null, true)).
-                        finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.MOB_SET_SHEARED.get(), null, false)).
-                        textLines(TextEntry.ready("display.animal_pen.full_ready",
-                            CustomIngredient.of(AMItemRegistry.SPIKED_SCUTE.get(), Items.SEAGRASS))).
-                        textLines(TextEntry.cooldown("display.animal_pen.wool_cooldown",
-                            CustomIngredient.of(AMItemRegistry.SPIKED_SCUTE.get(), Items.SEAGRASS))).
-                        build(),
-                    this.generateAmbientSound(AMSoundRegistry.ALLIGATOR_SNAPPING_TURTLE_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        EntityType<?> entity;
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.ANACONDA.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.CHICKEN, Items.COOKED_CHICKEN)).stream(),
-                Stream.of(AnimalInteractionBuilder.create("shed").
-                        finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + ":animal_interactions/drop/snake_skin")).
-                        cooldown(new CooldownEntry.Randomized(1000, 3000)).
-                        build(),
-                    this.generateAmbientSound(AMSoundRegistry.ANACONDA_SLITHER.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.COD));
+        writer.write(entity, "shearing", List.of(AnimalInteractionBuilder.create("shearing").
+            ingredient(SHEARS).
+            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/snapping_trutle"), 320, true)).
+            consume(new ConsumerEntry.Damage(1)).
+            cooldown(new CooldownEntry.Static(1200)).
+            sound(SoundEvents.SHEEP_SHEAR.getLocation()).
+            redstoneBit(2).
+            ordering(ORDER_PRODUCE).
+            runFunctions(FunctionKey.of(AnimalPenFunctionRegistry.MOB_SET_SHEARED.get(), null, true)).
+            finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.MOB_SET_SHEARED.get(), null, false)).
+            textLines(TextEntry.ready("display.animal_pen.full_ready",
+                CustomIngredient.of(AMItemRegistry.SPIKED_SCUTE.get(), Items.SEAGRASS))).
+            textLines(TextEntry.cooldown("display.animal_pen.wool_cooldown",
+                CustomIngredient.of(AMItemRegistry.SPIKED_SCUTE.get(), Items.SEAGRASS))).
+            build()));
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.ALLIGATOR_SNAPPING_TURTLE_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.ANTEATER.get(),
-            this.generateFood(CustomIngredient.of(AMItemRegistry.LEAFCUTTER_ANT_PUPA.get())),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.ANACONDA.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.CHICKEN, Items.COOKED_CHICKEN));
+        writer.write(entity, "shed", List.of(AnimalInteractionBuilder.create("shed").
+            finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + ":animal_interactions/drop/snake_skin")).
+            cooldown(new CooldownEntry.Randomized(1000, 3000)).
+            ordering(ORDER_EXTRA).
+            build()));
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.ANACONDA_SLITHER.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.BALD_EAGLE.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.ROTTEN_FLESH)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.BALD_EAGLE_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.ANTEATER.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.LEAFCUTTER_ANT_PUPA.get()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.BISON.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.WHEAT)).stream(),
-                Stream.of(AnimalInteractionBuilder.create("shearing").
-                        ingredient(CustomIngredient.merge(CustomIngredient.of(Items.SHEARS),
-                            CustomIngredient.of(AnimalPenTags.FORGE_SHEARS),
-                            CustomIngredient.of(AnimalPenTags.COMMON_SHEARS))).
-                        lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/bison_fur"), 320, true)).
-                        consume(new ConsumerEntry.Damage(1)).
-                        cooldown(new CooldownEntry.Static(1200)).
-                        sound(SoundEvents.SHEEP_SHEAR.getLocation()).
-                        redstoneBit(2).
-                        runFunctions(FunctionKey.of(AnimalPenFunctionRegistry.MOB_SET_SHEARED.get(), null, true)).
-                        finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.MOB_SET_SHEARED.get(), null, false)).
-                        textLines(TextEntry.ready("display.animal_pen.full_ready",
-                            CustomIngredient.of(AMItemRegistry.BISON_FUR.get()))).
-                        textLines(TextEntry.cooldown("display.animal_pen.wool_cooldown",
-                            CustomIngredient.of(AMItemRegistry.BISON_FUR.get()))).
-                        build(),
-                    this.generateAmbientSound(AMSoundRegistry.BISON_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.BALD_EAGLE.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.ROTTEN_FLESH));
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.of(Items.FEATHER));
+        this.ambient(writer, entity, AMSoundRegistry.BALD_EAGLE_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.BLOBFISH.get(),
-            List.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.BLOBFISH_BUCKET.get(), 1)),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.BISON.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.WHEAT));
+        writer.write(entity, "shearing", List.of(AnimalInteractionBuilder.create("shearing").
+            ingredient(SHEARS).
+            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/bison_fur"), 320, true)).
+            consume(new ConsumerEntry.Damage(1)).
+            cooldown(new CooldownEntry.Static(1200)).
+            sound(SoundEvents.SHEEP_SHEAR.getLocation()).
+            redstoneBit(2).
+            ordering(ORDER_PRODUCE).
+            runFunctions(FunctionKey.of(AnimalPenFunctionRegistry.MOB_SET_SHEARED.get(), null, true)).
+            finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.MOB_SET_SHEARED.get(), null, false)).
+            textLines(TextEntry.ready("display.animal_pen.full_ready",
+                CustomIngredient.of(AMItemRegistry.BISON_FUR.get()))).
+            textLines(TextEntry.cooldown("display.animal_pen.wool_cooldown",
+                CustomIngredient.of(AMItemRegistry.BISON_FUR.get()))).
+            build()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS,
+            CustomIngredient.of(Items.BEEF, Items.COOKED_BEEF, AMItemRegistry.BISON_FUR.get()));
+        this.ambient(writer, entity, AMSoundRegistry.BISON_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.CACHALOT_WHALE.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(ItemTags.FISHES)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.CACHALOT_WHALE_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.BLOBFISH.get();
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.BLOBFISH_BUCKET.get(), 1);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.BLOBFISH.get(), Items.BONE_MEAL));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.CAPUCHIN_MONKEY.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMTagRegistry.INSECT_ITEMS)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.CAPUCHIN_MONKEY_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.CACHALOT_WHALE.get();
+        this.feeding(writer, entity, CustomIngredient.of(ItemTags.FISHES));
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.CACHALOT_WHALE_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.CATFISH.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.SEA_PICKLE)).stream(),
-                Stream.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.SMALL_CATFISH_BUCKET.get(), 2))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.CAPUCHIN_MONKEY.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMTagRegistry.INSECT_ITEMS));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.CAPUCHIN_MONKEY_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.COCKROACH.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.SUGAR)).stream(),
-                Stream.of(AnimalInteractionBuilder.create("eggs").
-                    ingredient(CustomIngredient.of(Items.BUCKET)).
-                    lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/cockroach_egg"),
-                        320,
-                        true)).
-                    cooldown(new CooldownEntry.Linear(6000, -20, 200)).
-                    redstoneBit(2).
-                    textLines(TextEntry.ready("display.animal_pen.full_ready",
-                        CustomIngredient.of(AMItemRegistry.COCKROACH_OOTHECA.get()))).
-                    textLines(TextEntry.cooldown("display.animal_pen.egg_cooldown",
-                        CustomIngredient.of(AMItemRegistry.COCKROACH_OOTHECA.get()))).
-                    build())).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.CATFISH.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.SEA_PICKLE));
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.SMALL_CATFISH_BUCKET.get(), 2);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.RAW_CATFISH.get(), AMItemRegistry.COOKED_CATFISH.get()));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.COMB_JELLY.get(),
-            List.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.COMB_JELLY_BUCKET.get(), 1)),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.COCKROACH.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.SUGAR));
+        writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
+            ingredient(CustomIngredient.of(Items.BUCKET)).
+            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/cockroach_egg"),
+                320,
+                true)).
+            cooldown(new CooldownEntry.Linear(6000, -20, 200)).
+            redstoneBit(2).
+            ordering(ORDER_PRODUCE).
+            textLines(TextEntry.ready("display.animal_pen.full_ready",
+                CustomIngredient.of(AMItemRegistry.COCKROACH_OOTHECA.get()))).
+            textLines(TextEntry.cooldown("display.animal_pen.egg_cooldown",
+                CustomIngredient.of(AMItemRegistry.COCKROACH_OOTHECA.get()))).
+            build()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.COCKROACH_WING_FRAGMENT.get()));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.COSMAW.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMItemRegistry.COSMIC_COD.get())).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.COSMAW_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.COMB_JELLY.get();
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.COMB_JELLY_BUCKET.get(), 1);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.of(AMItemRegistry.RAINBOW_JELLY.get()));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.COSMIC_COD.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.SEAGRASS, Items.KELP)).stream(),
-                Stream.of(this.generateBucketable(Items.BUCKET, AMItemRegistry.COSMIC_COD_BUCKET.get(), 2))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.COSMAW.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.COSMIC_COD.get()));
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.of(Items.CHORUS_FRUIT));
+        this.ambient(writer, entity, AMSoundRegistry.COSMAW_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.CROCODILE.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.ROTTEN_FLESH)).stream(),
-                Stream.of(AnimalInteractionBuilder.create("eggs").
-                        ingredient(CustomIngredient.of(Items.BUCKET)).
-                        lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/crocodile_egg"),
-                            320,
-                            true)).
-                        cooldown(new CooldownEntry.Linear(6000, -20, 200)).
-                        redstoneBit(2).
-                        sound(SoundEvents.TURTLE_LAY_EGG.getLocation()).
-                        textLines(TextEntry.ready("display.animal_pen.full_ready",
-                            CustomIngredient.of(AMBlockRegistry.CROCODILE_EGG.get().asItem()))).
-                        textLines(TextEntry.cooldown("display.animal_pen.egg_cooldown",
-                            CustomIngredient.of(AMBlockRegistry.CROCODILE_EGG.get().asItem()))).
-                        build(),
-                    this.generateAmbientSound(AMSoundRegistry.CROCODILE_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.COSMIC_COD.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.SEAGRASS, Items.KELP));
+        this.bucket(writer, entity, Items.BUCKET, AMItemRegistry.COSMIC_COD_BUCKET.get(), 2);
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.COSMIC_COD.get(), Items.BONE_MEAL));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.CROW.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.PUMPKIN_SEEDS)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.CROW_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.CROCODILE.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.ROTTEN_FLESH));
+        writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
+            ingredient(CustomIngredient.of(Items.BUCKET)).
+            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/crocodile_egg"),
+                320,
+                true)).
+            cooldown(new CooldownEntry.Linear(6000, -20, 200)).
+            redstoneBit(2).
+            sound(SoundEvents.TURTLE_LAY_EGG.getLocation()).
+            ordering(ORDER_PRODUCE).
+            textLines(TextEntry.ready("display.animal_pen.full_ready",
+                CustomIngredient.of(AMBlockRegistry.CROCODILE_EGG.get().asItem()))).
+            textLines(TextEntry.cooldown("display.animal_pen.egg_cooldown",
+                CustomIngredient.of(AMBlockRegistry.CROCODILE_EGG.get().asItem()))).
+            build()));
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.CROCODILE_SCUTE.get(), AMBlockRegistry.CROCODILE_EGG.get().asItem()));
+        this.ambient(writer, entity, AMSoundRegistry.CROCODILE_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.DEVILS_HOLE_PUPFISH.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.MOSS_BLOCK,
-                    Items.MOSS_CARPET,
-                    Items.MOSSY_COBBLESTONE,
-                    Items.MOSSY_STONE_BRICKS)).stream(),
-                Stream.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.DEVILS_HOLE_PUPFISH_BUCKET.get(), 2))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.CROW.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.PUMPKIN_SEEDS));
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.of(Items.FEATHER));
+        this.ambient(writer, entity, AMSoundRegistry.CROW_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.ELEPHANT.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMItemRegistry.ACACIA_BLOSSOM.get())).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.ELEPHANT_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.DEVILS_HOLE_PUPFISH.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.MOSS_BLOCK,
+            Items.MOSS_CARPET,
+            Items.MOSSY_COBBLESTONE,
+            Items.MOSSY_STONE_BRICKS));
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.DEVILS_HOLE_PUPFISH_BUCKET.get(), 2);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.EMU.get(),
-            Stream.concat(this.generateFood(CustomIngredient.merge(
-                    CustomIngredient.of(Items.APPLE, Items.GRASS),
-                    CustomIngredient.of(ItemTags.LEAVES))).stream(),
-                Stream.of(AnimalInteractionBuilder.create("eggs").
-                        ingredient(CustomIngredient.of(Items.BUCKET)).
-                        lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/emu_egg"),
-                            40,
-                            true)).
-                        cooldown(new CooldownEntry.Linear(6000, -20, 200)).
-                        redstoneBit(2).
-                        sound(SoundEvents.CHICKEN_EGG.getLocation()).
-                        textLines(TextEntry.ready("display.animal_pen.full_ready",
-                            CustomIngredient.of(AMItemRegistry.EMU_EGG.get()))).
-                        textLines(TextEntry.cooldown("display.animal_pen.egg_cooldown",
-                            CustomIngredient.of(AMItemRegistry.EMU_EGG.get()))).
-                        build(),
-                    this.generateAmbientSound(AMSoundRegistry.EMU_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.ELEPHANT.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.ACACIA_BLOSSOM.get()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.ELEPHANT_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.ENDERGRADE.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.CHORUS_FRUIT)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.ENDERGRADE_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.EMU.get();
+        this.feeding(writer, entity, CustomIngredient.merge(
+            CustomIngredient.of(Items.APPLE, Items.GRASS),
+            CustomIngredient.of(ItemTags.LEAVES)));
+        writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
+            ingredient(CustomIngredient.of(Items.BUCKET)).
+            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/emu_egg"),
+                40,
+                true)).
+            cooldown(new CooldownEntry.Linear(6000, -20, 200)).
+            redstoneBit(2).
+            sound(SoundEvents.CHICKEN_EGG.getLocation()).
+            ordering(ORDER_PRODUCE).
+            textLines(TextEntry.ready("display.animal_pen.full_ready",
+                CustomIngredient.of(AMItemRegistry.EMU_EGG.get()))).
+            textLines(TextEntry.cooldown("display.animal_pen.egg_cooldown",
+                CustomIngredient.of(AMItemRegistry.EMU_EGG.get()))).
+            build()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.EMU_FEATHER.get(), Items.FEATHER));
+        this.ambient(writer, entity, AMSoundRegistry.EMU_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.ENDERIOPHAGE.get(),
-            this.generateFood(CustomIngredient.of(Items.WHEAT)),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.ENDERGRADE.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.CHORUS_FRUIT));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.ENDERGRADE_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.FLUTTER.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.BONE_MEAL)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.FLUTTER_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.ENDERIOPHAGE.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.WHEAT));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(AMBlockRegistry.CAPSID.get().asItem()));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.FLY.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.ROTTEN_FLESH)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.FLY_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.FLUTTER.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.BONE_MEAL));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(Items.SPORE_BLOSSOM));
+        this.ambient(writer, entity, AMSoundRegistry.FLUTTER_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.FLYING_FISH.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.KELP, Items.SEAGRASS)).stream(),
-                Stream.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.FLYING_FISH_BUCKET.get(), 2))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.FLY.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.ROTTEN_FLESH));
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.of(AMItemRegistry.MAGGOT.get()));
+        this.ambient(writer, entity, AMSoundRegistry.FLY_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.FRILLED_SHARK.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(ItemTags.FISHES)).stream(),
-                Stream.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.FRILLED_SHARK_BUCKET.get(), 2))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.FLYING_FISH.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.KELP, Items.SEAGRASS));
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.FLYING_FISH_BUCKET.get(), 2);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.FLYING_FISH.get(), Items.BONE_MEAL));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.FROSTSTALKER.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.PORKCHOP, Items.COOKED_PORKCHOP)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.FROSTSTALKER_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.FRILLED_SHARK.get();
+        this.feeding(writer, entity, CustomIngredient.of(ItemTags.FISHES));
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.FRILLED_SHARK_BUCKET.get(), 2);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.GAZELLE.get(),
-            this.generateFood(CustomIngredient.of(Items.WHEAT, AMItemRegistry.ACACIA_BLOSSOM.get())),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.FROSTSTALKER.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.PORKCHOP, Items.COOKED_PORKCHOP));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(AMItemRegistry.FROSTSTALKER_HORN.get()));
+        this.ambient(writer, entity, AMSoundRegistry.FROSTSTALKER_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.GELADA_MONKEY.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.DEAD_BUSH)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.GELADA_MONKEY_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.GAZELLE.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.WHEAT, AMItemRegistry.ACACIA_BLOSSOM.get()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS,
+            CustomIngredient.of(Items.MUTTON, Items.COOKED_MUTTON, AMItemRegistry.GAZELLE_HORN.get()));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.GIANT_SQUID.get(),
-            this.generateFood(CustomIngredient.of(ItemTags.FISHES)),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.GELADA_MONKEY.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.DEAD_BUSH));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.GELADA_MONKEY_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.GORILLA.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMTagRegistry.BANANAS)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.GORILLA_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.GIANT_SQUID.get();
+        this.feeding(writer, entity, CustomIngredient.of(ItemTags.FISHES));
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.of(Items.INK_SAC));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.GRIZZLY_BEAR.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.SALMON)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.GRIZZLY_BEAR_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.GORILLA.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMTagRegistry.BANANAS));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.GORILLA_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.HAMMERHEAD_SHARK.get(),
-            this.generateFood(CustomIngredient.of(ItemTags.FISHES)),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.GRIZZLY_BEAR.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.SALMON));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.BEAR_FUR.get(), AMItemRegistry.BEAR_DUST.get()));
+        this.ambient(writer, entity, AMSoundRegistry.GRIZZLY_BEAR_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.HUMMINGBIRD.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(ItemTags.FLOWERS)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.HUMMINGBIRD_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.HAMMERHEAD_SHARK.get();
+        this.feeding(writer, entity, CustomIngredient.of(ItemTags.FISHES));
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.JERBOA.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMTagRegistry.INSECT_ITEMS)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.JERBOA_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.HUMMINGBIRD.get();
+        this.feeding(writer, entity, CustomIngredient.of(ItemTags.FLOWERS));
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.HUMMINGBIRD_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.KANGAROO.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.DEAD_BUSH, Items.GRASS)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.KANGAROO_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.JERBOA.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMTagRegistry.INSECT_ITEMS));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.JERBOA_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.KOMODO_DRAGON.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.ROTTEN_FLESH)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.KOMODO_DRAGON_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.KANGAROO.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.DEAD_BUSH, Items.GRASS));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.KANGAROO_HIDE.get(),
+                AMItemRegistry.KANGAROO_MEAT.get(),
+                AMItemRegistry.COOKED_KANGAROO_MEAT.get()));
+        this.ambient(writer, entity, AMSoundRegistry.KANGAROO_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.LAVIATHAN.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMItemRegistry.MOSQUITO_LARVA.get())).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.LAVIATHAN_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.KOMODO_DRAGON.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.ROTTEN_FLESH));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.KOMODO_DRAGON_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.LEAFCUTTER_ANT.get(),
-            this.generateFood(CustomIngredient.of(AMItemRegistry.GONGYLIDIA.get())),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.LAVIATHAN.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.MOSQUITO_LARVA.get()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(Items.MAGMA_BLOCK, Items.BLACKSTONE));
+        this.ambient(writer, entity, AMSoundRegistry.LAVIATHAN_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.LOBSTER.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(ItemTags.FISHES)).stream(),
-                Stream.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.LOBSTER_BUCKET.get(), 2))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.LEAFCUTTER_ANT.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.GONGYLIDIA.get()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.MANED_WOLF.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.APPLE, Items.RABBIT, Items.COOKED_RABBIT, Items.CHICKEN, Items.COOKED_CHICKEN)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.MANED_WOLF_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.LOBSTER.get();
+        this.feeding(writer, entity, CustomIngredient.of(ItemTags.FISHES));
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.LOBSTER_BUCKET.get(), 2);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.LOBSTER_TAIL.get(), AMItemRegistry.COOKED_LOBSTER_TAIL.get()));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.MANTIS_SHRIMP.get(),
-            this.generateFood(CustomIngredient.of(AMItemRegistry.LOBSTER_TAIL.get(), AMItemRegistry.COOKED_LOBSTER_TAIL.get())),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.MANED_WOLF.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.APPLE, Items.RABBIT, Items.COOKED_RABBIT, Items.CHICKEN, Items.COOKED_CHICKEN));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.MANED_WOLF_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.MIMIC_OCTOPUS.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.TROPICAL_FISH)).stream(),
-                Stream.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.MIMIC_OCTOPUS_BUCKET.get(), 2),
-                    this.generateAmbientSound(AMSoundRegistry.MIMIC_OCTOPUS_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.MANTIS_SHRIMP.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.LOBSTER_TAIL.get(), AMItemRegistry.COOKED_LOBSTER_TAIL.get()));
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.MOOSE.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.DANDELION)).stream(),
-                Stream.of(AnimalInteractionBuilder.create("antler_drop").
-                        finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + "animal_interactions/drop/moose_antler")).
-                        cooldown(new CooldownEntry.Randomized(168000, 240000)).
-                        build(),
-                    this.generateAmbientSound(AMSoundRegistry.MOOSE_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.MIMIC_OCTOPUS.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.TROPICAL_FISH));
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.MIMIC_OCTOPUS_BUCKET.get(), 2);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.of(Items.INK_SAC));
+        this.ambient(writer, entity, AMSoundRegistry.MIMIC_OCTOPUS_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.MUNGUS.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMItemRegistry.MUNGAL_SPORES.get())).stream(),
-                Stream.of(AnimalInteractionBuilder.create("eggs").
-                        ingredient(CustomIngredient.of(Items.BUCKET)).
-                        lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/mungal_spores"),
-                            40,
-                            true)).
-                        cooldown(new CooldownEntry.Linear(24000, -20, 200)).
-                        redstoneBit(2).
-                        sound(SoundEvents.CHICKEN_EGG.getLocation()).
-                        textLines(TextEntry.ready("display.animal_pen.full_ready",
-                            CustomIngredient.of(AMItemRegistry.MUNGAL_SPORES.get()))).
-                        textLines(TextEntry.cooldown("display.animal_pen.egg_cooldown",
-                            CustomIngredient.of(AMItemRegistry.MUNGAL_SPORES.get()))).
-                        build(),
-                    this.generateAmbientSound(AMSoundRegistry.MUNGUS_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.MOOSE.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.DANDELION));
+        writer.write(entity, "antler_drop", List.of(AnimalInteractionBuilder.create("antler_drop").
+            finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + ":animal_interactions/drop/moose_antler")).
+            cooldown(new CooldownEntry.Randomized(168000, 240000)).
+            ordering(ORDER_EXTRA).
+            build()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.MOOSE_RIBS.get(), AMItemRegistry.COOKED_MOOSE_RIBS.get()));
+        this.ambient(writer, entity, AMSoundRegistry.MOOSE_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.ORCA.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.SALMON)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.ORCA_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.MUNGUS.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.MUNGAL_SPORES.get()));
+        writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
+            ingredient(CustomIngredient.of(Items.BUCKET)).
+            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/mungal_spores"),
+                40,
+                true)).
+            cooldown(new CooldownEntry.Linear(24000, -20, 200)).
+            redstoneBit(2).
+            sound(SoundEvents.CHICKEN_EGG.getLocation()).
+            ordering(ORDER_PRODUCE).
+            textLines(TextEntry.ready("display.animal_pen.full_ready",
+                CustomIngredient.of(AMItemRegistry.MUNGAL_SPORES.get()))).
+            textLines(TextEntry.cooldown("display.animal_pen.egg_cooldown",
+                CustomIngredient.of(AMItemRegistry.MUNGAL_SPORES.get()))).
+            build()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.MUNGUS_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.PLATYPUS.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMItemRegistry.LOBSTER_TAIL.get(), AMItemRegistry.COOKED_LOBSTER_TAIL.get())).stream(),
-                Stream.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.PLATYPUS_BUCKET.get(), 2),
-                    this.generateAmbientSound(AMSoundRegistry.PLATYPUS_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.ORCA.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.SALMON));
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.ORCA_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.RACCOON.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMTagRegistry.RACCOON_FOODSTUFFS)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.RACCOON_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.PLATYPUS.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.LOBSTER_TAIL.get(), AMItemRegistry.COOKED_LOBSTER_TAIL.get()));
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.PLATYPUS_BUCKET.get(), 2);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.PLATYPUS_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.RATTLESNAKE.get(),
-            Stream.concat(this.generateFood(CustomIngredient.merge(CustomIngredient.of(meat),
-                    CustomIngredient.of(Items.COD,
-                        Items.COOKED_COD,
-                        Items.SALMON,
-                        Items.COOKED_SALMON,
-                        Items.TROPICAL_FISH,
-                        Items.PUFFERFISH,
-                        Items.RABBIT_STEW))).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.RATTLESNAKE_LOOP.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.RACCOON.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMTagRegistry.RACCOON_FOODSTUFFS));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(AMItemRegistry.RACCOON_TAIL.get()));
+        this.ambient(writer, entity, AMSoundRegistry.RACCOON_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.ROADRUNNER.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMTagRegistry.INSECT_ITEMS)).stream(),
-                Stream.of(AnimalInteractionBuilder.create("shearing").
-                        ingredient(CustomIngredient.merge(CustomIngredient.of(Items.SHEARS),
-                            CustomIngredient.of(AnimalPenTags.FORGE_SHEARS),
-                            CustomIngredient.of(AnimalPenTags.COMMON_SHEARS))).
-                        lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/roadrunner_feather"),
-                            320,
-                            true)).
-                        cooldown(new CooldownEntry.Linear(24000, -20, 200)).
-                        redstoneBit(2).
-                        sound(SoundEvents.SHEEP_SHEAR.getLocation()).
-                        textLines(TextEntry.ready("display.animal_pen.full_ready",
-                            CustomIngredient.of(AMItemRegistry.ROADRUNNER_FEATHER.get()))).
-                        textLines(TextEntry.cooldown("display.animal_pen.wool_cooldown",
-                            CustomIngredient.of(AMItemRegistry.ROADRUNNER_FEATHER.get()))).
-                        build(),
-                    this.generateAmbientSound(AMSoundRegistry.ROADRUNNER_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.RATTLESNAKE.get();
+        this.feeding(writer, entity, CustomIngredient.merge(CustomIngredient.of(meat),
+            CustomIngredient.of(Items.COD,
+                Items.COOKED_COD,
+                Items.SALMON,
+                Items.COOKED_SALMON,
+                Items.TROPICAL_FISH,
+                Items.PUFFERFISH,
+                Items.RABBIT_STEW)));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(AMItemRegistry.RATTLESNAKE_RATTLE.get()));
+        this.ambient(writer, entity, AMSoundRegistry.RATTLESNAKE_LOOP.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.SEA_BEAR.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(ItemTags.FISHES)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.GRIZZLY_BEAR_DIE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.ROADRUNNER.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMTagRegistry.INSECT_ITEMS));
+        writer.write(entity, "shearing", List.of(AnimalInteractionBuilder.create("shearing").
+            ingredient(SHEARS).
+            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/roadrunner_feather"),
+                320,
+                true)).
+            cooldown(new CooldownEntry.Linear(24000, -20, 200)).
+            redstoneBit(2).
+            sound(SoundEvents.SHEEP_SHEAR.getLocation()).
+            ordering(ORDER_PRODUCE).
+            textLines(TextEntry.ready("display.animal_pen.full_ready",
+                CustomIngredient.of(AMItemRegistry.ROADRUNNER_FEATHER.get()))).
+            textLines(TextEntry.cooldown("display.animal_pen.wool_cooldown",
+                CustomIngredient.of(AMItemRegistry.ROADRUNNER_FEATHER.get()))).
+            build()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.ROADRUNNER_FEATHER.get(), Items.FEATHER));
+        this.ambient(writer, entity, AMSoundRegistry.ROADRUNNER_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.SEAGULL.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.COD)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.SEAGULL_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.SEA_BEAR.get();
+        this.feeding(writer, entity, CustomIngredient.of(ItemTags.FISHES));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.GRIZZLY_BEAR_DIE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.SEAL.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(ItemTags.FISHES)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.SEAL_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.SEAGULL.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.COD));
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.of(Items.FEATHER));
+        this.ambient(writer, entity, AMSoundRegistry.SEAGULL_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.SHOEBILL.get(),
-            List.of(this.generateAmbientSound(AMSoundRegistry.SHOEBILL_HURT.get())),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.SEAL.get();
+        this.feeding(writer, entity, CustomIngredient.of(ItemTags.FISHES));
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.SEAL_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.SNOW_LEOPARD.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMItemRegistry.MOOSE_RIBS.get(), AMItemRegistry.COOKED_MOOSE_RIBS.get())).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.SNOW_LEOPARD_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.SHOEBILL.get();
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(Items.FEATHER));
+        this.ambient(writer, entity, AMSoundRegistry.SHOEBILL_HURT.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.SPECTRE.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMItemRegistry.SOUL_HEART.get())).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.SPECTRE_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.SNOW_LEOPARD.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.MOOSE_RIBS.get(), AMItemRegistry.COOKED_MOOSE_RIBS.get()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.SNOW_LEOPARD_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.STRADPOLE.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMItemRegistry.MOSQUITO_LARVA.get())).stream(),
-                Stream.of(this.generateBucketable(Items.LAVA_BUCKET, AMItemRegistry.TERRAPIN_BUCKET.get(), 2))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.SPECTRE.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.SOUL_HEART.get()));
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.SPECTRE_IDLE.get());
+
+        entity = AMEntityRegistry.STRADPOLE.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.MOSQUITO_LARVA.get()));
+        this.bucket(writer, entity, Items.LAVA_BUCKET, AMItemRegistry.STRADPOLE_BUCKET.get(), 2);
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
 
         // TODO: sunbird effect could be send to players every X.
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.SUNBIRD.get(),
-            List.of(this.generateAmbientSound(AMSoundRegistry.SUNBIRD_IDLE.get())),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.SUNBIRD.get();
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.SUNBIRD_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.TARANTULA_HAWK.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.FERMENTED_SPIDER_EYE)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.TARANTULA_HAWK_WING.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.TARANTULA_HAWK.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.FERMENTED_SPIDER_EYE));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS,
+            CustomIngredient.of(AMItemRegistry.TARANTULA_HAWK_WING_FRAGMENT.get()));
+        this.ambient(writer, entity, AMSoundRegistry.TARANTULA_HAWK_WING.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.TASMANIAN_DEVIL.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(meat)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.TASMANIAN_DEVIL_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.TASMANIAN_DEVIL.get();
+        this.feeding(writer, entity, CustomIngredient.of(meat));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.TASMANIAN_DEVIL_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.TERRAPIN.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.SEAGRASS)).stream(),
-                Stream.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.TERRAPIN_BUCKET.get(), 2))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.TERRAPIN.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.SEAGRASS));
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.TERRAPIN_BUCKET.get(), 2);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.TIGER.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMTagRegistry.TIGER_BREEDABLES)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.TIGER_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.TIGER.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMTagRegistry.TIGER_BREEDABLES));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.TIGER_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.TOUCAN.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.EGG)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.TOUCAN_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.TOUCAN.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.EGG));
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.of(Items.FEATHER));
+        this.ambient(writer, entity, AMSoundRegistry.TOUCAN_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.TUSKLIN.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.RED_MUSHROOM)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.TUSKLIN_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.TUSKLIN.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.RED_MUSHROOM));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS,
+            CustomIngredient.of(Items.PORKCHOP, Items.COOKED_PORKCHOP, Items.SNOWBALL));
+        this.ambient(writer, entity, AMSoundRegistry.TUSKLIN_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.WARPED_TOAD.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMItemRegistry.MOSQUITO_LARVA.get())).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.WARPED_TOAD_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.WARPED_TOAD.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.MOSQUITO_LARVA.get()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(Items.SHROOMLIGHT, Items.NETHER_WART));
+        this.ambient(writer, entity, AMSoundRegistry.WARPED_TOAD_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.RAIN_FROG.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMTagRegistry.INSECT_ITEMS)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.RAIN_FROG_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.RAIN_FROG.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMTagRegistry.INSECT_ITEMS));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.RAIN_FROG_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.POTOO.get(),
-            this.generateFood(CustomIngredient.of(AMTagRegistry.INSECT_ITEMS)),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.POTOO.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMTagRegistry.INSECT_ITEMS));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(Items.FEATHER));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.SUGAR_GLIDER.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.HONEYCOMB)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.SUGAR_GLIDER_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.SUGAR_GLIDER.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.HONEYCOMB));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.SUGAR_GLIDER_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.RHINOCEROS.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.DEAD_BUSH, Items.GRASS)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.RHINOCEROS_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.RHINOCEROS.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.DEAD_BUSH, Items.GRASS));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.RHINOCEROS_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.MUDSKIPPER.get(),
-            Stream.concat(this.generateFood(CustomIngredient.merge(
-                CustomIngredient.of(AMTagRegistry.INSECT_ITEMS),
-                    CustomIngredient.of(AMItemRegistry.LOBSTER_TAIL.get()))).stream(),
-                Stream.of(this.generateBucketable(Items.WATER_BUCKET, AMItemRegistry.MUDSKIPPER_BUCKET.get(), 2),
-                    this.generateAmbientSound(AMSoundRegistry.MUDSKIPPER_WALK.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.MUDSKIPPER.get();
+        this.feeding(writer, entity, CustomIngredient.merge(
+            CustomIngredient.of(AMTagRegistry.INSECT_ITEMS),
+            CustomIngredient.of(AMItemRegistry.LOBSTER_TAIL.get())));
+        this.bucket(writer, entity, Items.WATER_BUCKET, AMItemRegistry.MUDSKIPPER_BUCKET.get(), 2);
+        this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.of(Items.TROPICAL_FISH));
+        this.ambient(writer, entity, AMSoundRegistry.MUDSKIPPER_WALK.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.SKUNK.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.SWEET_BERRIES)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.SKUNK_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.SKUNK.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.SWEET_BERRIES));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
+        this.ambient(writer, entity, AMSoundRegistry.SKUNK_IDLE.get());
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.BANANA_SLUG.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(Items.BROWN_MUSHROOM)).stream(),
-                Stream.of(AnimalInteractionBuilder.create("slug_slime_drop").
-                    finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + "animal_interactions/drop/slug_slime")).
-                    cooldown(new CooldownEntry.Randomized(12000, 24000)).
-                    build())).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.BANANA_SLUG.get();
+        this.feeding(writer, entity, CustomIngredient.of(Items.BROWN_MUSHROOM));
+        writer.write(entity, "slug_slime_drop", List.of(AnimalInteractionBuilder.create("slug_slime_drop").
+            finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + ":animal_interactions/drop/slug_slime")).
+            cooldown(new CooldownEntry.Randomized(12000, 24000)).
+            ordering(ORDER_EXTRA).
+            build()));
+        this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(AMItemRegistry.BANANA_SLUG_SLIME.get()));
 
-        this.generateWithInteractions(cache,
-            AMEntityRegistry.BLUE_JAY.get(),
-            Stream.concat(this.generateFood(CustomIngredient.of(AMTagRegistry.BLUE_JAY_FOODSTUFFS)).stream(),
-                Stream.of(this.generateAmbientSound(AMSoundRegistry.BLUE_JAY_IDLE.get()))).toList(),
-            AlexsMobs.MODID);
+        entity = AMEntityRegistry.BLUE_JAY.get();
+        this.feeding(writer, entity, CustomIngredient.of(AMTagRegistry.BLUE_JAY_FOODSTUFFS));
+        this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.of(Items.FEATHER));
+        this.ambient(writer, entity, AMSoundRegistry.BLUE_JAY_IDLE.get());
     }
+
+
+// ---------------------------------------------------------------------
+// Section: Helpers
+// ---------------------------------------------------------------------
+
+
+    private void feeding(InteractionWriter writer, EntityType<?> entity, CustomIngredient food) throws IOException
+    {
+        writer.write(entity, "feeding", this.generateFood(food));
+    }
+
+
+    private void bucket(InteractionWriter writer, EntityType<?> entity, Item bucket, Item result, int redstoneSignal)
+        throws IOException
+    {
+        writer.write(entity, "bucket", List.of(this.generateBucketable(bucket, result, redstoneSignal)));
+    }
+
+
+    private void attack(InteractionWriter writer, EntityType<?> entity, CustomIngredient tools, CustomIngredient drops)
+        throws IOException
+    {
+        writer.write(entity, "attack", List.of(this.generateAttackTextDisplays(tools, drops)));
+    }
+
+
+    private void ambient(InteractionWriter writer, EntityType<?> entity, SoundEvent sound) throws IOException
+    {
+        writer.write(entity, "ambient", List.of(this.generateAmbientSound(sound)));
+    }
+
+
+    /**
+     * Writes interactions into `<entity>/<interactionName>.json`.
+     */
+    @FunctionalInterface
+    private interface InteractionWriter
+    {
+        void write(EntityType<?> entity, String interactionName, List<AnimalInteraction> interactions)
+            throws IOException;
+    }
+
+
+// ---------------------------------------------------------------------
+// Section: Variables
+// ---------------------------------------------------------------------
+
+
+    private static final CustomIngredient SHEARS = CustomIngredient.merge(CustomIngredient.of(Items.SHEARS),
+        CustomIngredient.of(AnimalPenTags.FORGE_SHEARS),
+        CustomIngredient.of(AnimalPenTags.COMMON_SHEARS));
 }

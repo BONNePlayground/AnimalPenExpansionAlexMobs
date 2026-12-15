@@ -1,0 +1,18 @@
+{
+  "entity": "alexsmobs:rattlesnake",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "alexsmobs:rattlesnake_loop",
+      "ordering": 90
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "entity": "alexsmobs:rain_frog",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "alexsmobs:rain_frog_idle",
+      "ordering": 90
+    }
+  ]
+}
