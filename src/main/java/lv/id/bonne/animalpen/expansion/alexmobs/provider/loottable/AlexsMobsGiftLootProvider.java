@@ -8,8 +8,8 @@ import java.util.function.BiConsumer;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -115,6 +115,6 @@ public class AlexsMobsGiftLootProvider implements LootTableSubProvider
      */
     private static ResourceKey<LootTable> key(String path)
     {
-        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.tryBuild(AlexsMobs.MODID, path));
+        return ResourceKey.create(Registries.LOOT_TABLE, Identifier.tryBuild(AlexsMobs.MODID, path));
     }
 }
