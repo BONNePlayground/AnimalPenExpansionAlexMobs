@@ -1,0 +1,51 @@
+{
+  "entity": "alexsmobs:roadrunner",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "shearing",
+      "items": [
+        "minecraft:shears",
+        "#forge:shears",
+        "#c:shears"
+      ],
+      "loot": {
+        "id": "alexsmobs:animal_interactions/shear/roadrunner_feather",
+        "drop_limit": 320,
+        "per_entity": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 24000,
+        "delta": -20,
+        "limit": 200
+      },
+      "text_lines": [
+        {
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.full_ready",
+          "result_item": [
+            "alexsmobs:roadrunner_feather"
+          ],
+          "visibility": "ready"
+        },
+        {
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.wool_cooldown",
+          "result_item": [
+            "alexsmobs:roadrunner_feather"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ]
+        }
+      ],
+      "sound": "minecraft:entity.sheep.shear",
+      "redstone_signal": 2,
+      "ordering": 20
+    }
+  ]
+}

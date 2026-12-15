@@ -1,0 +1,67 @@
+{
+  "entity": "alexsmobs:alligator_snapping_turtle",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "shearing",
+      "items": [
+        "minecraft:shears",
+        "#forge:shears",
+        "#c:shears"
+      ],
+      "consumer": {
+        "type": "damage",
+        "damage": 1
+      },
+      "loot": {
+        "id": "alexsmobs:animal_interactions/shear/snapping_trutle",
+        "drop_limit": 320,
+        "per_entity": true
+      },
+      "cooldown": {
+        "type": "static",
+        "base": 1200
+      },
+      "run_functions": [
+        {
+          "id": "animal_pen:mob_set_sheared",
+          "value": true
+        }
+      ],
+      "finish_functions": [
+        {
+          "id": "animal_pen:mob_set_sheared",
+          "value": false
+        }
+      ],
+      "text_lines": [
+        {
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.full_ready",
+          "result_item": [
+            "alexsmobs:spiked_scute",
+            "minecraft:seagrass"
+          ],
+          "visibility": "ready"
+        },
+        {
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.wool_cooldown",
+          "result_item": [
+            "alexsmobs:spiked_scute",
+            "minecraft:seagrass"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ]
+        }
+      ],
+      "sound": "minecraft:entity.sheep.shear",
+      "redstone_signal": 2,
+      "ordering": 20
+    }
+  ]
+}

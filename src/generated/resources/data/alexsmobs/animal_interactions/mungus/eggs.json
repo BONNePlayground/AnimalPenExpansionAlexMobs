@@ -1,0 +1,49 @@
+{
+  "entity": "alexsmobs:mungus",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "eggs",
+      "items": [
+        "minecraft:bucket"
+      ],
+      "loot": {
+        "id": "alexsmobs:animal_interactions/bucket/mungal_spores",
+        "drop_limit": 40,
+        "per_entity": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 24000,
+        "delta": -20,
+        "limit": 200
+      },
+      "text_lines": [
+        {
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.full_ready",
+          "result_item": [
+            "alexsmobs:mungal_spores"
+          ],
+          "visibility": "ready"
+        },
+        {
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.egg_cooldown",
+          "result_item": [
+            "alexsmobs:mungal_spores"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ]
+        }
+      ],
+      "sound": "minecraft:entity.chicken.egg",
+      "redstone_signal": 2,
+      "ordering": 20
+    }
+  ]
+}

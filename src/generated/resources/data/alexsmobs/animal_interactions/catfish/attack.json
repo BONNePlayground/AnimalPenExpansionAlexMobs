@@ -1,0 +1,39 @@
+{
+  "entity": "alexsmobs:catfish",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "attack",
+      "conditions": [
+        {
+          "type": "protection"
+        }
+      ],
+      "text_lines": [
+        {
+          "short_text": "display.animal_pen.protected",
+          "long_text": "display.animal_pen.full_protected",
+          "main_item": [
+            "#animal_pen:can_attack_aquarium"
+          ],
+          "visibility": "not_match"
+        },
+        {
+          "short_text": "display.animal_pen.attack",
+          "long_text": "display.animal_pen.full_attack",
+          "main_item": [
+            "#animal_pen:can_attack_aquarium"
+          ],
+          "result_item": [
+            "alexsmobs:raw_catfish",
+            "alexsmobs:cooked_catfish"
+          ],
+          "visibility": "ready"
+        }
+      ],
+      "ordering": 80
+    }
+  ]
+}

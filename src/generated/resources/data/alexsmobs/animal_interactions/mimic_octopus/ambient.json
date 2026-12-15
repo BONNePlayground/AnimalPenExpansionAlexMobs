@@ -1,0 +1,18 @@
+{
+  "entity": "alexsmobs:mimic_octopus",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "alexsmobs:mimic_octopus_idle",
+      "ordering": 90
+    }
+  ]
+}
