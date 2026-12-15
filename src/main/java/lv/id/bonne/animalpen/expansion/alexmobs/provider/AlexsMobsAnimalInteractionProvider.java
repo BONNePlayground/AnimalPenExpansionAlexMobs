@@ -334,7 +334,8 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.attack(writer, entity, AQUARIUM_ATTACK_TOOLS, CustomIngredient.EMPTY);
 
         entity = AMEntityRegistry.HUMMINGBIRD.get();
-        this.feeding(writer, entity, CustomIngredient.of(ItemTags.FLOWERS));
+        // The flowers item tag was removed in 1.21.4; bee food holds the same flowers.
+        this.feeding(writer, entity, CustomIngredient.of(ItemTags.BEE_FOOD));
         this.attack(writer, entity, AVIARY_ATTACK_TOOLS, CustomIngredient.EMPTY);
         this.ambient(writer, entity, AMSoundRegistry.HUMMINGBIRD_IDLE.get());
 

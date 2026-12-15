@@ -7,7 +7,7 @@
     {
       "id": "feeding",
       "items": [
-        "#minecraft:flowers"
+        "#minecraft:bee_food"
       ],
       "conditions": [
         {
@@ -42,7 +42,7 @@
           "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.food_ready",
           "result_item": [
-            "#minecraft:flowers"
+            "#minecraft:bee_food"
           ],
           "visibility": "ready"
         },
@@ -50,7 +50,7 @@
           "short_text": "display.animal_pen.cooldown",
           "long_text": "display.animal_pen.food_cooldown",
           "result_item": [
-            "#minecraft:flowers"
+            "#minecraft:bee_food"
           ],
           "visibility": "cooldown",
           "parameters": [
@@ -74,10 +74,10 @@
         {
           "long_text": "display.animal_pen.requires_food",
           "main_item": [
-            "#minecraft:flowers"
+            "#minecraft:bee_food"
           ],
           "result_item": [
-            "#minecraft:flowers"
+            "#minecraft:bee_food"
           ],
           "visibility": "on_match",
           "parameters": [
@@ -100,10 +100,10 @@
         {
           "long_text": "display.animal_pen.reached_max",
           "main_item": [
-            "#minecraft:flowers"
+            "#minecraft:bee_food"
           ],
           "result_item": [
-            "#minecraft:flowers"
+            "#minecraft:bee_food"
           ],
           "visibility": "on_match"
         }
