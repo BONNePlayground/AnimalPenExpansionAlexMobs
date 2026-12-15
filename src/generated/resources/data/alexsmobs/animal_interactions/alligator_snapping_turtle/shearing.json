@@ -8,7 +8,7 @@
       "id": "shearing",
       "items": [
         "minecraft:shears",
-        "#c:tools/shears"
+        "#c:tools/shear"
       ],
       "consumer": {
         "type": "damage",

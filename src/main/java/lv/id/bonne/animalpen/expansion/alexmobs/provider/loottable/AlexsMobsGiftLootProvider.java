@@ -6,7 +6,6 @@ import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import java.util.function.BiConsumer;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
@@ -22,7 +21,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 public class AlexsMobsGiftLootProvider implements LootTableSubProvider
 {
     @Override
-    public void generate(HolderLookup.Provider registries, BiConsumer<ResourceKey<LootTable>, LootTable.Builder> consumer)
+    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> consumer)
     {
         consumer.accept(
             key("animal_interactions/bucket/cockroach_egg"),
