@@ -27,7 +27,7 @@ public class NeoForgeModLootTableProvider extends LootTableProvider
     {
         super(output,
             Set.of(),
-            List.of(new SubProviderEntry(AlexsMobsGiftLootProvider::new, LootContextParamSets.GIFT)),
+            List.of(new SubProviderEntry(lookup -> new AlexsMobsGiftLootProvider(), LootContextParamSets.GIFT)),
             registries);
     }
 }
