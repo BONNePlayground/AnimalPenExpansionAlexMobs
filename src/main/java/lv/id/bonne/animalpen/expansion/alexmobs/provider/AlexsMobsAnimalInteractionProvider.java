@@ -102,7 +102,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
             lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/snapping_trutle"), 320, true)).
             consume(new ConsumerEntry.Damage(1)).
             cooldown(new CooldownEntry.Static(1200)).
-            sound(SoundEvents.SHEEP_SHEAR.getLocation()).
+            sound(SoundEvents.SHEEP_SHEAR.location()).
             redstoneBit(2).
             ordering(ORDER_PRODUCE).
             runFunctions(FunctionKey.of(AnimalPenFunctionRegistry.MOB_SET_SHEARED.get(), null, true)).
@@ -141,7 +141,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
             lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/bison_fur"), 320, true)).
             consume(new ConsumerEntry.Damage(1)).
             cooldown(new CooldownEntry.Static(1200)).
-            sound(SoundEvents.SHEEP_SHEAR.getLocation()).
+            sound(SoundEvents.SHEEP_SHEAR.location()).
             redstoneBit(2).
             ordering(ORDER_PRODUCE).
             runFunctions(FunctionKey.of(AnimalPenFunctionRegistry.MOB_SET_SHEARED.get(), null, true)).
@@ -218,7 +218,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
                 true)).
             cooldown(new CooldownEntry.Linear(6000, -20, 200)).
             redstoneBit(2).
-            sound(SoundEvents.TURTLE_LAY_EGG.getLocation()).
+            sound(SoundEvents.TURTLE_LAY_EGG.location()).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.ready("display.animal_pen.full_ready",
                 CustomIngredient.of(AMBlockRegistry.CROCODILE_EGG.get().asItem()))).
@@ -258,7 +258,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
                 true)).
             cooldown(new CooldownEntry.Linear(6000, -20, 200)).
             redstoneBit(2).
-            sound(SoundEvents.CHICKEN_EGG.getLocation()).
+            sound(SoundEvents.CHICKEN_EGG.location()).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.ready("display.animal_pen.full_ready",
                 CustomIngredient.of(AMItemRegistry.EMU_EGG.get()))).
@@ -406,7 +406,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
                 true)).
             cooldown(new CooldownEntry.Linear(24000, -20, 200)).
             redstoneBit(2).
-            sound(SoundEvents.CHICKEN_EGG.getLocation()).
+            sound(SoundEvents.CHICKEN_EGG.location()).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.ready("display.animal_pen.full_ready",
                 CustomIngredient.of(AMItemRegistry.MUNGAL_SPORES.get()))).
@@ -453,7 +453,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
                 true)).
             cooldown(new CooldownEntry.Linear(24000, -20, 200)).
             redstoneBit(2).
-            sound(SoundEvents.SHEEP_SHEAR.getLocation()).
+            sound(SoundEvents.SHEEP_SHEAR.location()).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.ready("display.animal_pen.full_ready",
                 CustomIngredient.of(AMItemRegistry.ROADRUNNER_FEATHER.get()))).

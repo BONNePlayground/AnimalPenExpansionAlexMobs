@@ -24,20 +24,20 @@ public class AlexsMobsAnimalPenAddon implements AnimalPenAddon
     public void registerClient(AnimalPenClientRegistrar registrar)
     {
         registrar.registerAquariumAnimation(AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.ANACONDA.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.BLOBFISH.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.CACHALOT_WHALE.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.CATFISH.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.COMB_JELLY.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.CROCODILE.get(),
             mob -> {
-                mob.walkAnimation.update(0.6F, 0.4F);
+                mob.walkAnimation.update(0.6F, 0.4F, 1.0F);
 
                 if (mob instanceof EntityCrocodile crocodile)
                 {
@@ -46,23 +46,23 @@ public class AlexsMobsAnimalPenAddon implements AnimalPenAddon
                 }
             });
         registrar.registerAquariumAnimation(AMEntityRegistry.DEVILS_HOLE_PUPFISH.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.FLYING_FISH.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.FRILLED_SHARK.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.GIANT_SQUID.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.HAMMERHEAD_SHARK.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.MANTIS_SHRIMP.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.ORCA.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.PLATYPUS.get(),
             mob ->
             {
-                mob.walkAnimation.update(0.6F, 0.4F);
+                mob.walkAnimation.update(0.6F, 0.4F, 1.0F);
 
                 if (mob instanceof EntityPlatypus platypus)
                 {
@@ -71,11 +71,11 @@ public class AlexsMobsAnimalPenAddon implements AnimalPenAddon
                 }
             });
         registrar.registerAquariumAnimation(AMEntityRegistry.SEAL.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.TERRAPIN.get(),
             mob ->
             {
-                mob.walkAnimation.update(0.6F, 0.4F);
+                mob.walkAnimation.update(0.6F, 0.4F, 1.0F);
 
                 if (mob instanceof EntityTerrapin terrapin)
                 {
@@ -84,11 +84,11 @@ public class AlexsMobsAnimalPenAddon implements AnimalPenAddon
                 }
             });
         registrar.registerAquariumAnimation(AMEntityRegistry.MUDSKIPPER.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
         registrar.registerAquariumAnimation(AMEntityRegistry.CAIMAN.get(),
             mob ->
             {
-                mob.walkAnimation.update(0.6F, 0.4F);
+                mob.walkAnimation.update(0.6F, 0.4F, 1.0F);
 
                 if (mob instanceof EntityCaiman crocodile)
                 {
@@ -97,7 +97,7 @@ public class AlexsMobsAnimalPenAddon implements AnimalPenAddon
                 }
             });
         registrar.registerAquariumAnimation(AMEntityRegistry.TRIOPS.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F, 1.0F));
 
         registrar.registerAviaryAnimation(AMEntityRegistry.TOUCAN.get(),
             mob -> {
