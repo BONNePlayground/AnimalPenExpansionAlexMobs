@@ -1,0 +1,18 @@
+{
+  "entity": "alexsmobs:crocodile",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "alexsmobs:crocodile_idle",
+      "ordering": 90
+    }
+  ]
+}
