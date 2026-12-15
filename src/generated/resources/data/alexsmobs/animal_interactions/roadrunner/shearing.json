@@ -8,8 +8,7 @@
       "id": "shearing",
       "items": [
         "minecraft:shears",
-        "#forge:shears",
-        "#c:shears"
+        "#c:tools/shears"
       ],
       "loot": {
         "id": "alexsmobs:animal_interactions/shear/roadrunner_feather",

@@ -8,7 +8,7 @@
       "id": "feeding",
       "items": [
         "minecraft:apple",
-        "minecraft:grass",
+        "minecraft:short_grass",
         "#minecraft:leaves"
       ],
       "conditions": [
@@ -45,7 +45,7 @@
           "long_text": "display.animal_pen.food_ready",
           "result_item": [
             "minecraft:apple",
-            "minecraft:grass",
+            "minecraft:short_grass",
             "#minecraft:leaves"
           ],
           "visibility": "ready"
@@ -55,7 +55,7 @@
           "long_text": "display.animal_pen.food_cooldown",
           "result_item": [
             "minecraft:apple",
-            "minecraft:grass",
+            "minecraft:short_grass",
             "#minecraft:leaves"
           ],
           "visibility": "cooldown",
@@ -81,12 +81,12 @@
           "long_text": "display.animal_pen.requires_food",
           "main_item": [
             "minecraft:apple",
-            "minecraft:grass",
+            "minecraft:short_grass",
             "#minecraft:leaves"
           ],
           "result_item": [
             "minecraft:apple",
-            "minecraft:grass",
+            "minecraft:short_grass",
             "#minecraft:leaves"
           ],
           "visibility": "on_match",
@@ -111,12 +111,12 @@
           "long_text": "display.animal_pen.reached_max",
           "main_item": [
             "minecraft:apple",
-            "minecraft:grass",
+            "minecraft:short_grass",
             "#minecraft:leaves"
           ],
           "result_item": [
             "minecraft:apple",
-            "minecraft:grass",
+            "minecraft:short_grass",
             "#minecraft:leaves"
           ],
           "visibility": "on_match"
