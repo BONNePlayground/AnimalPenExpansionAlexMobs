@@ -31,7 +31,7 @@ import lv.id.bonne.animalpen.registries.AnimalPenTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
@@ -99,7 +99,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.feeding(writer, entity, CustomIngredient.of(Items.COD));
         writer.write(entity, "shearing", List.of(AnimalInteractionBuilder.create("shearing").
             ingredient(SHEARS).
-            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/snapping_trutle"), 320, true)).
+            lootEntry(LootEntry.of(Identifier.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/snapping_trutle"), 320, true)).
             consume(new ConsumerEntry.Damage(1)).
             cooldown(new CooldownEntry.Static(1200)).
             sound(SoundEvents.SHEEP_SHEAR.location()).
@@ -138,7 +138,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.feeding(writer, entity, CustomIngredient.of(Items.WHEAT));
         writer.write(entity, "shearing", List.of(AnimalInteractionBuilder.create("shearing").
             ingredient(SHEARS).
-            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/bison_fur"), 320, true)).
+            lootEntry(LootEntry.of(Identifier.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/bison_fur"), 320, true)).
             consume(new ConsumerEntry.Damage(1)).
             cooldown(new CooldownEntry.Static(1200)).
             sound(SoundEvents.SHEEP_SHEAR.location()).
@@ -180,7 +180,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.feeding(writer, entity, CustomIngredient.of(Items.SUGAR));
         writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
             ingredient(CustomIngredient.of(Items.BUCKET)).
-            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/cockroach_egg"),
+            lootEntry(LootEntry.of(Identifier.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/cockroach_egg"),
                 320,
                 true)).
             cooldown(new CooldownEntry.Linear(6000, -20, 200)).
@@ -213,7 +213,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.feeding(writer, entity, CustomIngredient.of(Items.ROTTEN_FLESH));
         writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
             ingredient(CustomIngredient.of(Items.BUCKET)).
-            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/crocodile_egg"),
+            lootEntry(LootEntry.of(Identifier.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/crocodile_egg"),
                 320,
                 true)).
             cooldown(new CooldownEntry.Linear(6000, -20, 200)).
@@ -253,7 +253,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
             CustomIngredient.of(ItemTags.LEAVES)));
         writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
             ingredient(CustomIngredient.of(Items.BUCKET)).
-            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/emu_egg"),
+            lootEntry(LootEntry.of(Identifier.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/emu_egg"),
                 40,
                 true)).
             cooldown(new CooldownEntry.Linear(6000, -20, 200)).
@@ -402,7 +402,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.MUNGAL_SPORES.get()));
         writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
             ingredient(CustomIngredient.of(Items.BUCKET)).
-            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/mungal_spores"),
+            lootEntry(LootEntry.of(Identifier.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/mungal_spores"),
                 40,
                 true)).
             cooldown(new CooldownEntry.Linear(24000, -20, 200)).
@@ -449,7 +449,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.feeding(writer, entity, CustomIngredient.of(AMTagRegistry.INSECT_ITEMS));
         writer.write(entity, "shearing", List.of(AnimalInteractionBuilder.create("shearing").
             ingredient(SHEARS).
-            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/roadrunner_feather"),
+            lootEntry(LootEntry.of(Identifier.tryBuild(AlexsMobs.MODID, "animal_interactions/shear/roadrunner_feather"),
                 320,
                 true)).
             cooldown(new CooldownEntry.Linear(24000, -20, 200)).
@@ -591,7 +591,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.feeding(writer, entity, CustomIngredient.of(AMItemRegistry.RAW_CATFISH.get(), AMItemRegistry.COOKED_CATFISH.get()));
         writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
             ingredient(CustomIngredient.of(Items.BUCKET)).
-            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/caiman_egg"),
+            lootEntry(LootEntry.of(Identifier.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/caiman_egg"),
                 320,
                 true)).
             cooldown(new CooldownEntry.Linear(6000, -20, 200)).
@@ -611,7 +611,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
             CustomIngredient.of(AMItemRegistry.MOSQUITO_LARVA.get())));
         writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
             ingredient(CustomIngredient.of(Items.BUCKET)).
-            lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/triops_egg"),
+            lootEntry(LootEntry.of(Identifier.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/triops_egg"),
                 320,
                 true)).
             cooldown(new CooldownEntry.Linear(6000, -20, 200)).
