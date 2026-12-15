@@ -1,6 +1,6 @@
-# Version 6.3
+# Version 8.0
 
-Update to Animal Pens 2.6.0.
+First release for Minecraft 1.20.6, for Alex's Mobs Continued. Requires Animal Pens 2.6.0.
 
 - Every animal shows what it drops when attacked, or that it is protected.
 - Interactions are ordered like vanilla animals: feeding, products, extras, attack, ambient sound.

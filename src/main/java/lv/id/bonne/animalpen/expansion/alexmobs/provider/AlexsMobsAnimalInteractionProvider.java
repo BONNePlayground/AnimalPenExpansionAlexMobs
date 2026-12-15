@@ -4,7 +4,7 @@
 //
 
 
-package lv.id.bonne.animalpen.expansion.alexmobs.provider.forge;
+package lv.id.bonne.animalpen.expansion.alexmobs.provider;
 
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
@@ -38,8 +38,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.registries.ForgeRegistries;
 
 
 public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvider
@@ -76,13 +74,24 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
      */
     private void generateAlexsMobs(InteractionWriter writer)
     {
-        // Meat items for eaters.
-        Item[] meat = ForgeRegistries.ITEMS.getValues().stream().
-            filter(Item::isEdible).
-            filter(item -> item.getFoodProperties() != null).
-            filter(item -> item.getFoodProperties().isMeat()).
-            filter(item -> item != Items.ROTTEN_FLESH).
-            toArray(Item[]::new);
+        // Meat items for eaters. Food no longer says whether it is meat (1.20.5), so this is the list the
+        // isMeat() filter gave before: vanilla and Alex's Mobs meat without rotten flesh.
+        Item[] meat = new Item[] {
+            Items.BEEF, Items.COOKED_BEEF,
+            Items.CHICKEN, Items.COOKED_CHICKEN,
+            Items.MUTTON, Items.COOKED_MUTTON,
+            Items.PORKCHOP, Items.COOKED_PORKCHOP,
+            Items.RABBIT, Items.COOKED_RABBIT,
+            AMItemRegistry.BLOBFISH.get(),
+            AMItemRegistry.BOILED_EMU_EGG.get(),
+            AMItemRegistry.RAW_CATFISH.get(), AMItemRegistry.COOKED_CATFISH.get(),
+            AMItemRegistry.FLYING_FISH.get(),
+            AMItemRegistry.KANGAROO_MEAT.get(), AMItemRegistry.COOKED_KANGAROO_MEAT.get(),
+            AMItemRegistry.KANGAROO_BURGER.get(),
+            AMItemRegistry.LOBSTER_TAIL.get(), AMItemRegistry.COOKED_LOBSTER_TAIL.get(),
+            AMItemRegistry.MOOSE_RIBS.get(), AMItemRegistry.COOKED_MOOSE_RIBS.get(),
+            AMItemRegistry.SOPA_DE_MACACO.get()
+        };
 
         EntityType<?> entity;
 
@@ -240,7 +249,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
 
         entity = AMEntityRegistry.EMU.get();
         this.feeding(writer, entity, CustomIngredient.merge(
-            CustomIngredient.of(Items.APPLE, Items.GRASS),
+            CustomIngredient.of(Items.APPLE, Items.SHORT_GRASS),
             CustomIngredient.of(ItemTags.LEAVES)));
         writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
             ingredient(CustomIngredient.of(Items.BUCKET)).
@@ -335,7 +344,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.ambient(writer, entity, AMSoundRegistry.JERBOA_IDLE.get());
 
         entity = AMEntityRegistry.KANGAROO.get();
-        this.feeding(writer, entity, CustomIngredient.of(Items.DEAD_BUSH, Items.GRASS));
+        this.feeding(writer, entity, CustomIngredient.of(Items.DEAD_BUSH, Items.SHORT_GRASS));
         this.attack(writer, entity, PEN_ATTACK_TOOLS,
             CustomIngredient.of(AMItemRegistry.KANGAROO_HIDE.get(),
                 AMItemRegistry.KANGAROO_MEAT.get(),
@@ -546,7 +555,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.ambient(writer, entity, AMSoundRegistry.SUGAR_GLIDER_IDLE.get());
 
         entity = AMEntityRegistry.RHINOCEROS.get();
-        this.feeding(writer, entity, CustomIngredient.of(Items.DEAD_BUSH, Items.GRASS));
+        this.feeding(writer, entity, CustomIngredient.of(Items.DEAD_BUSH, Items.SHORT_GRASS));
         this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.EMPTY);
         this.ambient(writer, entity, AMSoundRegistry.RHINOCEROS_IDLE.get());
 
@@ -597,7 +606,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
 
         entity = AMEntityRegistry.TRIOPS.get();
         this.feeding(writer, entity, CustomIngredient.merge(
-            CustomIngredient.of(Tags.Items.CROPS_CARROT),
+            CustomIngredient.of(Items.CARROT),
             CustomIngredient.of(AMItemRegistry.MOSQUITO_LARVA.get())));
         writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
             ingredient(CustomIngredient.of(Items.BUCKET)).
@@ -662,6 +671,5 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
 
 
     private static final CustomIngredient SHEARS = CustomIngredient.merge(CustomIngredient.of(Items.SHEARS),
-        CustomIngredient.of(AnimalPenTags.FORGE_SHEARS),
         CustomIngredient.of(AnimalPenTags.COMMON_SHEARS));
 }
