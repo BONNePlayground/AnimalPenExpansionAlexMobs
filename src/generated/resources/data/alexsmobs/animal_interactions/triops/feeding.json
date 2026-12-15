@@ -7,7 +7,7 @@
     {
       "id": "feeding",
       "items": [
-        "#forge:crops/carrot",
+        "minecraft:carrot",
         "alexsmobs:mosquito_larva"
       ],
       "conditions": [
@@ -43,7 +43,7 @@
           "short_text": "display.animal_pen.ready",
           "long_text": "display.animal_pen.food_ready",
           "result_item": [
-            "#forge:crops/carrot",
+            "minecraft:carrot",
             "alexsmobs:mosquito_larva"
           ],
           "visibility": "ready"
@@ -52,7 +52,7 @@
           "short_text": "display.animal_pen.cooldown",
           "long_text": "display.animal_pen.food_cooldown",
           "result_item": [
-            "#forge:crops/carrot",
+            "minecraft:carrot",
             "alexsmobs:mosquito_larva"
           ],
           "visibility": "cooldown",
@@ -77,11 +77,11 @@
         {
           "long_text": "display.animal_pen.requires_food",
           "main_item": [
-            "#forge:crops/carrot",
+            "minecraft:carrot",
             "alexsmobs:mosquito_larva"
           ],
           "result_item": [
-            "#forge:crops/carrot",
+            "minecraft:carrot",
             "alexsmobs:mosquito_larva"
           ],
           "visibility": "on_match",
@@ -105,11 +105,11 @@
         {
           "long_text": "display.animal_pen.reached_max",
           "main_item": [
-            "#forge:crops/carrot",
+            "minecraft:carrot",
             "alexsmobs:mosquito_larva"
           ],
           "result_item": [
-            "#forge:crops/carrot",
+            "minecraft:carrot",
             "alexsmobs:mosquito_larva"
           ],
           "visibility": "on_match"

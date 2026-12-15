@@ -1,25 +1,16 @@
 package lv.id.bonne.animalpen.expansion.alexmobs;
 
 
-import com.mojang.logging.LogUtils;
-import org.slf4j.Logger;
-
-import net.minecraftforge.fml.common.Mod;
-
-
-// The value here should match an entry in the META-INF/mods.toml file
-// Mob animations are registered in AlexsMobsAnimalPenAddon, which Animal Pen finds by its @AnimalPenPlugin annotation.
-@Mod(AnimalPenExpansionAlexMobs.MOD_ID)
+/**
+ * Mod constants. On Fabric the mod has no main entry point: Animal Pen loads AlexsMobsAnimalPenAddon through the
+ * `animal_pen` entry point in fabric.mod.json, and the mixins are applied by Fabric Loader.
+ */
 public class AnimalPenExpansionAlexMobs
 {
-    public AnimalPenExpansionAlexMobs()
+    private AnimalPenExpansionAlexMobs()
     {
     }
 
 
     public static final String MOD_ID = "animal_pen_expansion_alex_mobs";
-
-
-    // Directly reference a slf4j logger
-    private static final Logger LOGGER = LogUtils.getLogger();
 }

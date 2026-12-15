@@ -15,7 +15,7 @@ import lv.id.bonne.animalpen.api.AnimalPenPlugin;
 
 
 /**
- * Animal Pen addon entry point. Animal Pen finds it by the {@link AnimalPenPlugin} annotation.
+ * Animal Pen addon entry point. On Fabric Animal Pen finds it through the `animal_pen` entry point in fabric.mod.json.
  */
 @AnimalPenPlugin
 public class AlexsMobsAnimalPenAddon implements AnimalPenAddon

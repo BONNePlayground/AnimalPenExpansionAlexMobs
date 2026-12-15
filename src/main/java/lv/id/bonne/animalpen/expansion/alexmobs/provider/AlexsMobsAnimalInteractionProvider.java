@@ -4,7 +4,7 @@
 //
 
 
-package lv.id.bonne.animalpen.expansion.alexmobs.provider.forge;
+package lv.id.bonne.animalpen.expansion.alexmobs.provider;
 
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
@@ -29,6 +29,7 @@ import lv.id.bonne.animalpen.interaction.textentry.TextEntry;
 import lv.id.bonne.animalpen.registries.AnimalPenFunctionRegistry;
 import lv.id.bonne.animalpen.registries.AnimalPenTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -38,8 +39,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.registries.ForgeRegistries;
 
 
 public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvider
@@ -77,7 +76,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
     private void generateAlexsMobs(InteractionWriter writer)
     {
         // Meat items for eaters.
-        Item[] meat = ForgeRegistries.ITEMS.getValues().stream().
+        Item[] meat = BuiltInRegistries.ITEM.stream().
             filter(Item::isEdible).
             filter(item -> item.getFoodProperties() != null).
             filter(item -> item.getFoodProperties().isMeat()).
@@ -597,7 +596,7 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
 
         entity = AMEntityRegistry.TRIOPS.get();
         this.feeding(writer, entity, CustomIngredient.merge(
-            CustomIngredient.of(Tags.Items.CROPS_CARROT),
+            CustomIngredient.of(Items.CARROT),
             CustomIngredient.of(AMItemRegistry.MOSQUITO_LARVA.get())));
         writer.write(entity, "eggs", List.of(AnimalInteractionBuilder.create("eggs").
             ingredient(CustomIngredient.of(Items.BUCKET)).

@@ -1,4 +1,4 @@
-package lv.id.bonne.animalpen.expansion.alexmobs.provider.loottable.forge;
+package lv.id.bonne.animalpen.expansion.alexmobs.provider.loottable;
 
 
 import com.github.alexthe666.alexsmobs.AlexsMobs;
