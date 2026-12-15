@@ -1,0 +1,18 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:snow_leopard",
+  "interactions": [
+    {
+      "sound": "alexsmobs:snow_leopard_idle",
+      "ordering": 90,
+      "cooldown": {
+        "min": 1200,
+        "max": 6000,
+        "type": "random"
+      },
+      "id": "ambient"
+    }
+  ]
+}

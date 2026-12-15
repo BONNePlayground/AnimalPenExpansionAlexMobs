@@ -1,0 +1,18 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:gelada_monkey",
+  "interactions": [
+    {
+      "sound": "alexsmobs:gelada_monkey_idle",
+      "ordering": 90,
+      "cooldown": {
+        "min": 1200,
+        "max": 6000,
+        "type": "random"
+      },
+      "id": "ambient"
+    }
+  ]
+}

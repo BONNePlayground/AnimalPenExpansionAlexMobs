@@ -1,0 +1,48 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:cockroach",
+  "interactions": [
+    {
+      "redstone_signal": 2,
+      "ordering": 20,
+      "cooldown": {
+        "base": 6000,
+        "delta": -20,
+        "limit": 200,
+        "type": "linear"
+      },
+      "text_lines": [
+        {
+          "result_item": [
+            "alexsmobs:cockroach_ootheca"
+          ],
+          "visibility": "ready",
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.full_ready"
+        },
+        {
+          "result_item": [
+            "alexsmobs:cockroach_ootheca"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.egg_cooldown"
+        }
+      ],
+      "loot": {
+        "id": "alexsmobs:animal_interactions/bucket/cockroach_egg",
+        "drop_limit": 320,
+        "per_entity": true
+      },
+      "id": "eggs",
+      "items": [
+        "minecraft:bucket"
+      ]
+    }
+  ]
+}

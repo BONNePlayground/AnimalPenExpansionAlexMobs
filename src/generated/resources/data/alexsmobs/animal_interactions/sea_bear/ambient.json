@@ -1,0 +1,18 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:sea_bear",
+  "interactions": [
+    {
+      "sound": "alexsmobs:grizzly_bear_die",
+      "ordering": 90,
+      "cooldown": {
+        "min": 1200,
+        "max": 6000,
+        "type": "random"
+      },
+      "id": "ambient"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:alligator_snapping_turtle",
+  "interactions": [
+    {
+      "sound": "alexsmobs:alligator_snapping_turtle_idle",
+      "ordering": 90,
+      "cooldown": {
+        "min": 1200,
+        "max": 6000,
+        "type": "random"
+      },
+      "id": "ambient"
+    }
+  ]
+}

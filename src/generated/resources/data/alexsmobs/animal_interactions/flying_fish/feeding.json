@@ -1,0 +1,121 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:flying_fish",
+  "interactions": [
+    {
+      "redstone_signal": 1,
+      "ordering": 10,
+      "cooldown": {
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000,
+        "type": "linear"
+      },
+      "text_lines": [
+        {
+          "result_item": [
+            "minecraft:kelp",
+            "minecraft:seagrass"
+          ],
+          "visibility": "ready",
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.food_ready"
+        },
+        {
+          "result_item": [
+            "minecraft:kelp",
+            "minecraft:seagrass"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ],
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.food_cooldown"
+        }
+      ],
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "limit_to_stack": true,
+        "type": "consume"
+      },
+      "id": "feeding",
+      "items": [
+        "minecraft:kelp",
+        "minecraft:seagrass"
+      ],
+      "conditions": [
+        {
+          "operator": ">=",
+          "value": 2,
+          "type": "amount"
+        },
+        {
+          "operator": "<",
+          "value": -1,
+          "type": "amount"
+        }
+      ]
+    },
+    {
+      "ordering": 10,
+      "text_lines": [
+        {
+          "result_item": [
+            "minecraft:kelp",
+            "minecraft:seagrass"
+          ],
+          "visibility": "on_match",
+          "parameters": [
+            "2"
+          ],
+          "long_text": "display.animal_pen.requires_food",
+          "main_item": [
+            "minecraft:kelp",
+            "minecraft:seagrass"
+          ]
+        }
+      ],
+      "id": "feeding_not_enough",
+      "conditions": [
+        {
+          "operator": "<",
+          "value": 2,
+          "type": "amount"
+        }
+      ]
+    },
+    {
+      "ordering": 10,
+      "text_lines": [
+        {
+          "result_item": [
+            "minecraft:kelp",
+            "minecraft:seagrass"
+          ],
+          "visibility": "on_match",
+          "long_text": "display.animal_pen.reached_max",
+          "main_item": [
+            "minecraft:kelp",
+            "minecraft:seagrass"
+          ]
+        }
+      ],
+      "id": "feeding_max_reached",
+      "conditions": [
+        {
+          "operator": ">=",
+          "value": -1,
+          "type": "amount"
+        }
+      ]
+    }
+  ]
+}

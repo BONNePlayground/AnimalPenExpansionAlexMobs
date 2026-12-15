@@ -158,7 +158,12 @@ dependencies {
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
     implementation fg.deobf("curse.maven:architectury-api-419699:${architectury_api}")
-    implementation fg.deobf("curse.maven:animal-pens-1206722:${animal_pens_version}")
+    if (project.findProperty('animal_pens_local')) {
+        // Unpublished Animal Pen build from ./libs (flatDir resolves <name>-<version>.jar).
+        implementation fg.deobf(project.property('animal_pens_local'))
+    } else {
+        implementation fg.deobf("curse.maven:animal-pens-1206722:${animal_pens_version}")
+    }
 
     implementation fg.deobf("curse.maven:alexs-mobs-426558:${alexs_mobs_version}")
     implementation fg.deobf("curse.maven:citadel-331936:${citadel_version}")

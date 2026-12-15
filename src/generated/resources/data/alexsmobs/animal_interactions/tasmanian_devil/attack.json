@@ -1,0 +1,38 @@
+{
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "entity": "alexsmobs:tasmanian_devil",
+  "interactions": [
+    {
+      "ordering": 80,
+      "text_lines": [
+        {
+          "visibility": "not_match",
+          "short_text": "display.animal_pen.protected",
+          "long_text": "display.animal_pen.full_protected",
+          "main_item": [
+            "#animal_pen:can_attack_pen"
+          ]
+        },
+        {
+          "result_item": [
+            "minecraft:experience_bottle"
+          ],
+          "visibility": "ready",
+          "short_text": "display.animal_pen.attack",
+          "long_text": "display.animal_pen.full_attack",
+          "main_item": [
+            "#animal_pen:can_attack_pen"
+          ]
+        }
+      ],
+      "id": "attack",
+      "conditions": [
+        {
+          "type": "protection"
+        }
+      ]
+    }
+  ]
+}
