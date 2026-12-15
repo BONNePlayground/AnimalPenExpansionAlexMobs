@@ -1,0 +1,18 @@
+{
+  "entity": "alexsmobs:sugar_glider",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "alexsmobs:sugar_glider_idle",
+      "ordering": 90
+    }
+  ]
+}

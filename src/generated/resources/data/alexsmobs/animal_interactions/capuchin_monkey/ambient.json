@@ -1,0 +1,18 @@
+{
+  "entity": "alexsmobs:capuchin_monkey",
+  "required_mods": [
+    "alexsmobs"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "alexsmobs:capuchin_monkey_idle",
+      "ordering": 90
+    }
+  ]
+}
