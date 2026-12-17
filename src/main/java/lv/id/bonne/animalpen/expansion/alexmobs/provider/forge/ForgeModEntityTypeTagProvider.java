@@ -25,7 +25,6 @@ public class ForgeModEntityTypeTagProvider extends EntityTypeTagsProvider
     {
         this.tag(AnimalPenTags.ANIMAL_CAGE_PICKABLE).
             addOptional(AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE.getId()).
-            addOptional(AMEntityRegistry.ANACONDA.getId()).
             addOptional(AMEntityRegistry.ANTEATER.getId()).
             addOptional(AMEntityRegistry.BISON.getId()).
             addOptional(AMEntityRegistry.CAPUCHIN_MONKEY.getId()).
@@ -87,7 +86,6 @@ public class ForgeModEntityTypeTagProvider extends EntityTypeTagsProvider
 
         this.tag(AnimalPenTags.WATER_MOB_CONTAINER_PICKABLE).
             addOptional(AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE.getId()).
-            addOptional(AMEntityRegistry.ANACONDA.getId()).
             addOptional(AMEntityRegistry.BLOBFISH.getId()).
             addOptional(AMEntityRegistry.CACHALOT_WHALE.getId()).
             addOptional(AMEntityRegistry.CATFISH.getId()).
