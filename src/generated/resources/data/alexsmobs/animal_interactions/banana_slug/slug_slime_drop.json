@@ -8,8 +8,8 @@
       "id": "slug_slime_drop",
       "cooldown": {
         "type": "random",
-        "min": 12000,
-        "max": 24000
+        "min": 24000,
+        "max": 36000
       },
       "finish_functions": [
         {
