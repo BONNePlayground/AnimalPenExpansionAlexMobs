@@ -197,7 +197,7 @@ modrinth {
     versionName = "${mod_version}-${minecraft_version}-Fabric"
     versionType = "release"
     uploadFile = remapJar
-    gameVersions = ["1.21.10"]
+    gameVersions = ["1.21.9", "1.21.10"]
     loaders = ["fabric"]
     dependencies {
         required.project "animalpens"
@@ -224,6 +224,7 @@ tasks.register('curseforge', TaskPublishCurseForge) {
     mainFile.changelogType = 'markdown'
     mainFile.releaseType = 'release'
 
+    mainFile.addGameVersion("1.21.9")
     mainFile.addGameVersion("1.21.10")
     mainFile.addModLoader("Fabric")
     mainFile.addJavaVersion("Java 21")
