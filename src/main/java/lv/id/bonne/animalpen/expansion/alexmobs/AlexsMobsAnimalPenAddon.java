@@ -30,7 +30,8 @@ public class AlexsMobsAnimalPenAddon implements AnimalPenAddon
         registrar.registerAquariumAnimation(AMEntityRegistry.BLOBFISH.get(),
             mob -> mob.walkAnimation.update(0.6F, 0.4F));
         registrar.registerAquariumAnimation(AMEntityRegistry.CACHALOT_WHALE.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F),
+            -4 / 16F);
         registrar.registerAquariumAnimation(AMEntityRegistry.CATFISH.get(),
             mob -> mob.walkAnimation.update(0.6F, 0.4F));
         registrar.registerAquariumAnimation(AMEntityRegistry.COMB_JELLY.get(),
@@ -56,9 +57,18 @@ public class AlexsMobsAnimalPenAddon implements AnimalPenAddon
         registrar.registerAquariumAnimation(AMEntityRegistry.HAMMERHEAD_SHARK.get(),
             mob -> mob.walkAnimation.update(0.6F, 0.4F));
         registrar.registerAquariumAnimation(AMEntityRegistry.MANTIS_SHRIMP.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F),
+            -8 / 16F);
+        // Bottom dwellers: no animation, only lowered to the aquarium floor.
+        registrar.registerAquariumAnimation(AMEntityRegistry.LOBSTER.get(),
+            mob -> {},
+            -8 / 16F);
+        registrar.registerAquariumAnimation(AMEntityRegistry.MIMIC_OCTOPUS.get(),
+            mob -> {},
+            -8 / 16F);
         registrar.registerAquariumAnimation(AMEntityRegistry.ORCA.get(),
-            mob -> mob.walkAnimation.update(0.6F, 0.4F));
+            mob -> mob.walkAnimation.update(0.6F, 0.4F),
+            -4 / 16F);
         registrar.registerAquariumAnimation(AMEntityRegistry.PLATYPUS.get(),
             mob ->
             {
