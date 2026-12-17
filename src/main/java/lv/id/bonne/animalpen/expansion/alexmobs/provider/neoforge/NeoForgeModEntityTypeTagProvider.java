@@ -35,7 +35,6 @@ public class NeoForgeModEntityTypeTagProvider extends EntityTypeTagsProvider
     {
         this.getOrCreateRawBuilder(AnimalPenTags.ANIMAL_CAGE_PICKABLE).
             addOptionalElement(id(AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE)).
-            addOptionalElement(id(AMEntityRegistry.ANACONDA)).
             addOptionalElement(id(AMEntityRegistry.ANTEATER)).
             addOptionalElement(id(AMEntityRegistry.BISON)).
             addOptionalElement(id(AMEntityRegistry.CAPUCHIN_MONKEY)).
@@ -98,7 +97,6 @@ public class NeoForgeModEntityTypeTagProvider extends EntityTypeTagsProvider
 
         this.getOrCreateRawBuilder(AnimalPenTags.WATER_MOB_CONTAINER_PICKABLE).
             addOptionalElement(id(AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE)).
-            addOptionalElement(id(AMEntityRegistry.ANACONDA)).
             addOptionalElement(id(AMEntityRegistry.BLOBFISH)).
             addOptionalElement(id(AMEntityRegistry.CACHALOT_WHALE)).
             addOptionalElement(id(AMEntityRegistry.CATFISH)).
