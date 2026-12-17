@@ -30,6 +30,15 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
+// Dev-only code (the `/animal_pens_debug alexsmobs` command) is its own mod in its own source set. Only `main` is
+// packed into the jar, so nothing from `src/debug` is ever published.
+sourceSets {
+    debug {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
 minecraft {
     // The mappings can be changed at any time and must be in the following format.
     // Channel:   Version:
@@ -106,6 +115,13 @@ minecraft {
 
         client {
             workingDirectory project.file('run/client')
+
+            // Adds the debug mod, so `/animal_pens_debug alexsmobs` is available in dev runs.
+            mods {
+                "${mod_id}_debug" {
+                    source sourceSets.debug
+                }
+            }
         }
     }
 }
