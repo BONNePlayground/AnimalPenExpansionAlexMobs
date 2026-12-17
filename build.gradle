@@ -60,16 +60,37 @@ dependencies {
     implementation "maven.modrinth:codxlib:${codxlib_version}"
 }
 
+// Dev-only code (the `/animal_pens_debug alexsmobs` command) is its own mod in its own source set. Only `main` is
+// packed into the jar, so nothing from `src/debug` is ever published.
+sourceSets {
+    debug {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
 loom {
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        "${mod_id}_debug" {
+            sourceSet sourceSets.debug
+        }
+    }
+
     runs {
         client {
             client()
             programArg('--username=Dev')
             runDir 'run/client'
+            // Adds the debug mod, so `/animal_pens_debug alexsmobs` is available in dev runs.
+            source sourceSets.debug
         }
         server {
             server()
             runDir 'run/server'
+            source sourceSets.debug
         }
     }
 }
