@@ -1,6 +1,8 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.18.1'
     id 'maven-publish'
+    id "com.modrinth.minotaur" version "2.+"
+    id 'net.darkhax.curseforgegradle' version '1.1.26'
 }
 
 version = mod_version
@@ -174,3 +176,67 @@ tasks.register("generateDatapack", Zip) {
 }
 
 tasks.named("build") { dependsOn("generateDatapack") }
+
+// ---------------------------------------------------------------------
+// Section: Publishing
+// `gradlew modrinth` and `gradlew curseforge` upload the jar; they need MODRINTH_TOKEN and CURSEFORGE_TOKEN.
+// ---------------------------------------------------------------------
+
+// Loader, uploaded jar and required mods of this branch.
+def publishLoader = 'Fabric'
+def publishJar = jar
+def publishRequired = [modrinth: ['animalpens', 'alexs-mobs-continued', 'fabric-api'], curseforge: ['animal-pens', 'alexs-mobs-continued', 'fabric-api']]
+
+// Minecraft versions a build is listed for besides its own minecraft_version.
+def extraGameVersions = [
+    '1.21'  : ['1.21.1'],
+    '1.21.2': ['1.21.3'],
+    '1.21.6': ['1.21.7', '1.21.8'],
+    '1.21.9': ['1.21.10'],
+]
+def publishGameVersions = [minecraft_version] + extraGameVersions.getOrDefault(minecraft_version, [])
+// Forge branches compile for Java 17 through their toolchain and have no java_version property.
+def publishJava = project.findProperty('java_version') ?: '17'
+
+modrinth {
+    token = System.getenv("MODRINTH_TOKEN")
+    projectId = "animal-pens-expansion-alexs-mobs"
+    versionNumber = "${mod_version}-${minecraft_version}+${publishLoader}"
+    versionName = "${mod_version}-${minecraft_version}-${publishLoader}"
+    versionType = "release"
+    uploadFile = publishJar
+    gameVersions = publishGameVersions
+    loaders = [publishLoader.toLowerCase()]
+    dependencies {
+        publishRequired.modrinth.each { required.project it }
+    }
+    changelog = file("CHANGELOG_LATEST.md").text
+
+    syncBodyFrom = file("README.md").text
+}
+
+tasks.named('modrinth') {
+    dependsOn(publishJar)
+    dependsOn(tasks.named('modrinthSyncBody'))
+}
+
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
+
+tasks.register('curseforge', TaskPublishCurseForge) {
+    dependsOn(publishJar)
+    apiToken = System.getenv("CURSEFORGE_TOKEN")
+
+    def mainFile = upload(1484213, publishJar)
+
+    mainFile.displayName = "${mod_id}-${publishLoader.toLowerCase()}-${minecraft_version}-${mod_version}"
+    mainFile.changelog = file("CHANGELOG_LATEST.md").text
+    mainFile.changelogType = 'markdown'
+    mainFile.releaseType = 'release'
+
+    publishGameVersions.each { mainFile.addGameVersion(it) }
+    mainFile.addModLoader(publishLoader)
+    mainFile.addJavaVersion("Java ${publishJava}")
+    mainFile.addEnvironment("Server", "Client")
+
+    publishRequired.curseforge.each { mainFile.addRequirement(it) }
+}
