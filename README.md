@@ -108,13 +108,4 @@ Every interaction is its own file (`data/alexsmobs/animal_interactions/<entity>/
 📌 **[Animal Pens](https://modrinth.com/mod/animalpens)** 2.6.0 or newer (Required).  
 📖 **[Alex's Mobs](https://modrinth.com/mod/alexs-mobs)** on Forge 1.18.2 - 1.20.1 (Required).  
 📖 **[Alex's Mobs Continued](https://modrinth.com/mod/alexs-mobs-continued)** on NeoForge and Fabric (Required).  
-🧵 **[Fabric API](https://modrinth.com/mod/fabric-api)** on Fabric (Required).  
-
-
-## ☕ Java
-
-| Minecraft        | Loaders                | Java |
-|------------------|------------------------|------|
-| 1.18.2 - 1.20.1  | Forge, Fabric (1.20.1) | 17   |
-| 1.20.6 - 1.21.11 | NeoForge, Fabric       | 21   |
-| 26.1+            | NeoForge, Fabric       | 25   |
+🧵 **[Fabric API](https://modrinth.com/mod/fabric-api)** on Fabric (Required).
