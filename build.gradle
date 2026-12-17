@@ -15,33 +15,50 @@ java {
     withSourcesJar()
 }
 
+// Dev-only code (the `/animal_pens_debug alexsmobs` command) is its own mod in its own source set. Only `main` is
+// packed into the jar, so nothing from `src/debug` is ever published.
+sourceSets {
+    debug {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
 neoForge {
     version = neo_version
+
+    // Declared before runs, which pick the mods they load from it.
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        "${mod_id}_debug" {
+            sourceSet sourceSets.debug
+        }
+    }
 
     runs {
         client {
             client()
             programArgument '--username=Dev'
             gameDirectory = project.file('run/client')
+            // Adds the debug mod, so `/animal_pens_debug alexsmobs` is available in dev runs.
+            loadedMods = [mods."${mod_id}", mods."${mod_id}_debug"]
         }
         server {
             server()
             programArgument '--nogui'
             gameDirectory = project.file('run/server')
+            loadedMods = [mods."${mod_id}", mods."${mod_id}_debug"]
         }
         // Data generation: `gradlew runServerData`, writes into src/generated/resources.
         serverData {
             serverData()
             gameDirectory = project.file('run/data')
+            loadedMods = [mods."${mod_id}"]
             programArguments.addAll '--mod', mod_id, '--all',
                 '--output', file('src/generated/resources/').getAbsolutePath(),
                 '--existing', file('src/main/resources/').getAbsolutePath()
-        }
-    }
-
-    mods {
-        "${mod_id}" {
-            sourceSet sourceSets.main
         }
     }
 }
@@ -124,6 +141,14 @@ processResources {
 
     filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
         expand replaceProperties
+    }
+}
+
+processDebugResources {
+    inputs.property 'pack_version', pack_version
+
+    filesMatching('pack.mcmeta') {
+        expand pack_version: pack_version
     }
 }
 
