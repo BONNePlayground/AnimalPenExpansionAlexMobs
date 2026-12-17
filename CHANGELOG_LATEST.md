@@ -11,3 +11,4 @@ Update to Animal Pens 2.6.0.
 - Cockroach ootheca is produced every 24000 ticks, like in Alex's Mobs.
 - Bison shearing gives 2-3 fur, like in Alex's Mobs.
 - Alligator Snapping Turtle shearing gives a Spiked Scute with a 5% chance.
+- Lobster, Mantis Shrimp and Mimic Octopus sit on the aquarium floor; Cachalot Whale and Orca sit lower in aquariums.
