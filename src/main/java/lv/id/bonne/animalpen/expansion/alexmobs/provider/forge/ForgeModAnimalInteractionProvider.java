@@ -557,7 +557,8 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
         this.feeding(writer, entity, CustomIngredient.of(Items.BROWN_MUSHROOM));
         writer.write(entity, "slug_slime_drop", List.of(AnimalInteractionBuilder.create("slug_slime_drop").
             finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + ":animal_interactions/drop/slug_slime")).
-            cooldown(new CooldownEntry.Randomized(12000, 24000)).
+            // Alex's Mobs drops slime every 24000-36000 ticks.
+            cooldown(new CooldownEntry.Randomized(24000, 36000)).
             ordering(ORDER_EXTRA).
             build()));
         this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(AMItemRegistry.BANANA_SLUG_SLIME.get()));
