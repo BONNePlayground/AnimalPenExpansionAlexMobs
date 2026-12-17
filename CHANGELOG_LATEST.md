@@ -14,3 +14,4 @@ First release for Minecraft 1.21.9 and 1.21.10, for Alex's Mobs Continued. Requi
 - Bison shearing gives 2-3 fur, like in Alex's Mobs.
 - Alligator Snapping Turtle shearing gives a Spiked Scute with a 5% chance.
 - Banana Slug slime is produced every 24000-36000 ticks, like in Alex's Mobs.
+- Lobster, Mantis Shrimp and Mimic Octopus sit on the aquarium floor; Cachalot Whale and Orca sit lower in aquariums.
