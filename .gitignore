@@ -118,3 +118,6 @@ run/
 !gradle-wrapper.jar
 
 ./src/generated/resources/
+
+# Uploads recorded by publish.mjs
+.publish-state.json
