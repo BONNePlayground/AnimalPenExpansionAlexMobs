@@ -119,3 +119,6 @@ run/
 
 ./src/generated/resources/
 /src/generated/
+
+# Uploads recorded by publish.mjs
+.publish-state.json
