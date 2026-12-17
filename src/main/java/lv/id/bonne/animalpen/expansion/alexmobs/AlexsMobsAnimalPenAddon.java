@@ -39,7 +39,24 @@ public class AlexsMobsAnimalPenAddon implements AnimalPenAddon
                     lobster.animationSpeedOld = 0;
                     lobster.animationSpeed = 0.1f;
                 }
-            });
+            },
+            -8 / 16F);
+
+        // Bottom dwellers: no animation, only lowered to the aquarium floor.
+        registrar.registerAquariumAnimation(AMEntityRegistry.MANTIS_SHRIMP.get(),
+            mob -> {},
+            -8 / 16F);
+        registrar.registerAquariumAnimation(AMEntityRegistry.MIMIC_OCTOPUS.get(),
+            mob -> {},
+            -8 / 16F);
+
+        // Whales: only lowered, so they fit the aquarium.
+        registrar.registerAquariumAnimation(AMEntityRegistry.CACHALOT_WHALE.get(),
+            mob -> {},
+            -4 / 16F);
+        registrar.registerAquariumAnimation(AMEntityRegistry.ORCA.get(),
+            mob -> {},
+            -4 / 16F);
 
         registrar.registerAquariumAnimation(AMEntityRegistry.PLATYPUS.get(),
             mob -> {

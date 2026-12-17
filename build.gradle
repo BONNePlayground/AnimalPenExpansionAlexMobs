@@ -30,6 +30,15 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
+// Dev-only code (the `/animal_pens_debug alexsmobs` command) is its own mod in its own source set. Only `main` is
+// packed into the jar, so nothing from `src/debug` is ever published.
+sourceSets {
+    debug {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
 
@@ -64,12 +73,25 @@ minecraft {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             workingDirectory project.file('run/client')
             property 'forge.enabledGameTestNamespaces', mod_id
+
+            // Adds the debug mod, so `/animal_pens_debug alexsmobs` is available in dev runs.
+            mods {
+                "${mod_id}_debug" {
+                    source sourceSets.debug
+                }
+            }
         }
 
         server {
             workingDirectory project.file('run/server')
             property 'forge.enabledGameTestNamespaces', mod_id
             args '--nogui'
+
+            mods {
+                "${mod_id}_debug" {
+                    source sourceSets.debug
+                }
+            }
         }
 
         // This run config launches GameTestServer and runs all registered gametests, then exits.
