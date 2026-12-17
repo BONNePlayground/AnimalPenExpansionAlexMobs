@@ -1,0 +1,31 @@
+# Debug mod for development runs only. The `debug` source set is never packed into the published jar.
+modLoader="javafml"
+loaderVersion="[1,)"
+license="GNU GPL 3.0"
+
+[[mods]]
+modId="animal_pen_expansion_alex_mobs_debug"
+version="1.0.0"
+displayName="Animal Pen Expansion - Alex's Mobs Debug"
+description='''Debug command for development runs. Never published.'''
+
+[[dependencies.animal_pen_expansion_alex_mobs_debug]]
+    modId="animal_pen"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.animal_pen_expansion_alex_mobs_debug]]
+    modId="animal_pen_expansion_alex_mobs"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.animal_pen_expansion_alex_mobs_debug]]
+    modId="alexsmobs"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
