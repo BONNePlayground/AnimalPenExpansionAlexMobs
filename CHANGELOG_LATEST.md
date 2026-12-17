@@ -12,3 +12,4 @@ Update to Animal Pens 2.6.0.
 - Bison shearing gives 2-3 fur, like in Alex's Mobs.
 - Alligator Snapping Turtle shearing gives a Spiked Scute with a 5% chance.
 - Lobster, Mantis Shrimp and Mimic Octopus sit on the aquarium floor; Cachalot Whale and Orca sit lower in aquariums.
+- Anaconda can no longer be picked up: Animal Pens shows only its head, as its body is made of separate entities.
