@@ -10,7 +10,7 @@
       ],
       "rolls": {
         "type": "minecraft:uniform",
-        "max": 4,
+        "max": 3,
         "min": 2
       }
     }
