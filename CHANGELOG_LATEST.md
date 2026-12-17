@@ -10,3 +10,7 @@ First release for Minecraft 1.21.11, for Alex's Mobs Continued. Requires Animal 
 - Fixed Moose antler drop using a missing loot table.
 - Fixed Stradpole giving a Terrapin bucket instead of a Stradpole bucket.
 - Fixed Banana Slug slime drop using a missing loot table.
+- Cockroach ootheca is produced every 24000 ticks, like in Alex's Mobs.
+- Bison shearing gives 2-3 fur, like in Alex's Mobs.
+- Alligator Snapping Turtle shearing gives a Spiked Scute with a 5% chance.
+- Banana Slug slime is produced every 24000-36000 ticks, like in Alex's Mobs.
