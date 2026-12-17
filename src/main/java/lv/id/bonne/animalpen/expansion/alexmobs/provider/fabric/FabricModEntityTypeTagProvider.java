@@ -34,7 +34,6 @@ public class FabricModEntityTypeTagProvider extends FabricTagProvider.EntityType
     {
         this.builder(AnimalPenTags.ANIMAL_CAGE_PICKABLE).
             addOptional(key(AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE)).
-            addOptional(key(AMEntityRegistry.ANACONDA)).
             addOptional(key(AMEntityRegistry.ANTEATER)).
             addOptional(key(AMEntityRegistry.BISON)).
             addOptional(key(AMEntityRegistry.CAPUCHIN_MONKEY)).
@@ -97,7 +96,6 @@ public class FabricModEntityTypeTagProvider extends FabricTagProvider.EntityType
 
         this.builder(AnimalPenTags.WATER_MOB_CONTAINER_PICKABLE).
             addOptional(key(AMEntityRegistry.ALLIGATOR_SNAPPING_TURTLE)).
-            addOptional(key(AMEntityRegistry.ANACONDA)).
             addOptional(key(AMEntityRegistry.BLOBFISH)).
             addOptional(key(AMEntityRegistry.CACHALOT_WHALE)).
             addOptional(key(AMEntityRegistry.CATFISH)).
