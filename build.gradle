@@ -3,6 +3,7 @@ plugins {
     id 'maven-publish'
     id "com.modrinth.minotaur" version "2.+"
     id 'net.darkhax.curseforgegradle' version '1.1.26'
+    id 'com.github.breadmoirai.github-release' version '2.5.2'
 }
 
 version = mod_version
@@ -188,6 +189,7 @@ tasks.named("build") { dependsOn("generateDatapack") }
 // ---------------------------------------------------------------------
 // Section: Publishing
 // `gradlew modrinth` and `gradlew curseforge` upload the jar; they need MODRINTH_TOKEN and CURSEFORGE_TOKEN.
+// `gradlew githubRelease` uploads the datapack to a GitHub release; it needs GITHUB_TOKEN.
 // ---------------------------------------------------------------------
 
 modrinth {
@@ -233,4 +235,24 @@ tasks.register('curseforge', TaskPublishCurseForge) {
     mainFile.addRequirement("animal-pens")
     mainFile.addRequirement("alexs-mobs-continued")
     mainFile.addRequirement("fabric-api")
+}
+
+githubRelease {
+    token = System.getenv("GITHUB_TOKEN") ?: ""
+    owner = "BONNePlayground"
+    repo = "AnimalPenExpansionAlexMobs"
+    tagName = "${mod_version}"
+    targetCommitish = "1.21.11-fabric"
+    releaseName = "${mod_version} (Minecraft ${minecraft_version})"
+    body = file("CHANGELOG_LATEST.md").text
+    draft = false
+    prerelease = false
+    // Branches of one Minecraft version share the mod version, so each adds its datapack to the same release.
+    allowUploadToExisting = true
+    overwrite = false
+    releaseAssets(tasks.named('generateDatapack').map { it.archiveFile })
+}
+
+tasks.named('githubRelease') {
+    dependsOn(tasks.named('generateDatapack'))
 }
