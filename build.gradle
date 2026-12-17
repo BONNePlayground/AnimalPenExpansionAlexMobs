@@ -199,61 +199,45 @@ tasks.named("build") { dependsOn("generateDatapack") }
 // `gradlew modrinth` and `gradlew curseforge` upload the jar; they need MODRINTH_TOKEN and CURSEFORGE_TOKEN.
 // ---------------------------------------------------------------------
 
-// Loader, uploaded jar and required mods of this branch.
-def publishLoader = 'NeoForge'
-def publishJar = jar
-def publishRequired = [modrinth: ['animalpens', 'alexs-mobs-continued'], curseforge: ['animal-pens', 'alexs-mobs-continued']]
-
-// Minecraft versions a build is listed for besides its own minecraft_version.
-def extraGameVersions = [
-    '1.21'  : ['1.21.1'],
-    '1.21.2': ['1.21.3'],
-    '1.21.6': ['1.21.7', '1.21.8'],
-    '1.21.9': ['1.21.10'],
-]
-def publishGameVersions = [minecraft_version] + extraGameVersions.getOrDefault(minecraft_version, [])
-// Forge branches compile for Java 17 through their toolchain and have no java_version property.
-def publishJava = project.findProperty('java_version') ?: '17'
-
 modrinth {
     token = System.getenv("MODRINTH_TOKEN")
     projectId = "animal-pens-expansion-alexs-mobs"
-    versionNumber = "${mod_version}-${minecraft_version}+${publishLoader}"
-    versionName = "${mod_version}-${minecraft_version}-${publishLoader}"
+    versionNumber = "${mod_version}-${minecraft_version}+NeoForge"
+    versionName = "${mod_version}-${minecraft_version}-NeoForge"
     versionType = "release"
-    uploadFile = publishJar
-    gameVersions = publishGameVersions
-    loaders = [publishLoader.toLowerCase()]
+    uploadFile = jar
+    gameVersions = ["1.21.1"]
+    loaders = ["neoforge"]
     dependencies {
-        publishRequired.modrinth.each { required.project it }
+        required.project "animalpens"
+        required.project "alexs-mobs-continued"
     }
     changelog = file("CHANGELOG_LATEST.md").text
 
     syncBodyFrom = file("README.md").text
-}
-
-tasks.named('modrinth') {
-    dependsOn(publishJar)
-    dependsOn(tasks.named('modrinthSyncBody'))
+    tasks.modrinth.dependsOn(tasks.modrinthSyncBody)
+    tasks.modrinth.dependsOn(jar)
 }
 
 import net.darkhax.curseforgegradle.TaskPublishCurseForge
 
 tasks.register('curseforge', TaskPublishCurseForge) {
-    dependsOn(publishJar)
+    dependsOn(jar)
     apiToken = System.getenv("CURSEFORGE_TOKEN")
 
-    def mainFile = upload(1484213, publishJar)
+    def mainFile = upload(1484213, jar)
 
-    mainFile.displayName = "${mod_id}-${publishLoader.toLowerCase()}-${minecraft_version}-${mod_version}"
+    mainFile.displayName = "${mod_id}-neoforge-${minecraft_version}-${mod_version}"
     mainFile.changelog = file("CHANGELOG_LATEST.md").text
     mainFile.changelogType = 'markdown'
     mainFile.releaseType = 'release'
 
-    publishGameVersions.each { mainFile.addGameVersion(it) }
-    mainFile.addModLoader(publishLoader)
-    mainFile.addJavaVersion("Java ${publishJava}")
+    mainFile.addGameVersion("1.21.1")
+    mainFile.addModLoader("NeoForge")
+    mainFile.addJavaVersion("Java 21")
     mainFile.addEnvironment("Server", "Client")
 
-    publishRequired.curseforge.each { mainFile.addRequirement(it) }
+    // Required dependencies
+    mainFile.addRequirement("animal-pens")
+    mainFile.addRequirement("alexs-mobs-continued")
 }
