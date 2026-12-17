@@ -189,7 +189,7 @@ modrinth {
     versionName = "${mod_version}-${minecraft_version}-Fabric"
     versionType = "release"
     uploadFile = jar
-    gameVersions = ["26.1.2"]
+    gameVersions = ["26.1", "26.1.1", "26.1.2"]
     loaders = ["fabric"]
     dependencies {
         required.project "animalpens"
@@ -216,6 +216,8 @@ tasks.register('curseforge', TaskPublishCurseForge) {
     mainFile.changelogType = 'markdown'
     mainFile.releaseType = 'release'
 
+    mainFile.addGameVersion("26.1")
+    mainFile.addGameVersion("26.1.1")
     mainFile.addGameVersion("26.1.2")
     mainFile.addModLoader("Fabric")
     mainFile.addJavaVersion("Java 25")
