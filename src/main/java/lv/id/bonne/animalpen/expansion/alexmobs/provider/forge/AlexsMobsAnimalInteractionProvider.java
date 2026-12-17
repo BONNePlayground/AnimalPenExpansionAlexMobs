@@ -174,7 +174,8 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
             lootEntry(LootEntry.of(ResourceLocation.tryBuild(AlexsMobs.MODID, "animal_interactions/bucket/cockroach_egg"),
                 320,
                 true)).
-            cooldown(new CooldownEntry.Linear(6000, -20, 200)).
+            // Alex's Mobs drops an ootheca every 24000-48000 ticks, like mungal spores.
+            cooldown(new CooldownEntry.Linear(24000, -20, 200)).
             redstoneBit(2).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.ready("display.animal_pen.full_ready",
@@ -567,7 +568,8 @@ public class AlexsMobsAnimalInteractionProvider extends AnimalInteractionProvide
         this.feeding(writer, entity, CustomIngredient.of(Items.BROWN_MUSHROOM));
         writer.write(entity, "slug_slime_drop", List.of(AnimalInteractionBuilder.create("slug_slime_drop").
             finishFunctions(FunctionKey.of(AnimalPenFunctionRegistry.DROP_LOOT.get(), "loot_table", AlexsMobs.MODID + ":animal_interactions/drop/slug_slime")).
-            cooldown(new CooldownEntry.Randomized(12000, 24000)).
+            // Alex's Mobs drops slime every 24000-36000 ticks.
+            cooldown(new CooldownEntry.Randomized(24000, 36000)).
             ordering(ORDER_EXTRA).
             build()));
         this.attack(writer, entity, PEN_ATTACK_TOOLS, CustomIngredient.of(AMItemRegistry.BANANA_SLUG_SLIME.get()));
