@@ -136,22 +136,14 @@ processResources {
         mod_version            : mod_version,
         mod_authors            : mod_authors,
         mod_description        : mod_description,
-        animal_pen_min_version : animal_pen_min_version,
-        pack_version           : pack_version
+        animal_pen_min_version : animal_pen_min_version
     ]
 
     inputs.properties replaceProperties
 
-    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+    // pack.mcmeta is not templated: datagen reads src/main/resources as is (--existing).
+    filesMatching('META-INF/neoforge.mods.toml') {
         expand replaceProperties
-    }
-}
-
-processDebugResources {
-    inputs.property 'pack_version', pack_version
-
-    filesMatching('pack.mcmeta') {
-        expand pack_version: pack_version
     }
 }
 
