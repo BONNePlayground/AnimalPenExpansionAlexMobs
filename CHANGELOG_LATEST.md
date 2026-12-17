@@ -14,3 +14,4 @@ First Fabric release, for Alex's Mobs Continued on Minecraft 1.20.1. Requires An
 - Alligator Snapping Turtle shearing gives a Spiked Scute with a 5% chance.
 - Banana Slug slime is produced every 24000-36000 ticks, like in Alex's Mobs.
 - Lobster, Mantis Shrimp and Mimic Octopus sit on the aquarium floor; Cachalot Whale and Orca sit lower in aquariums.
+- Anaconda can no longer be picked up: Animal Pens shows only its head, as its body is made of separate entities.
