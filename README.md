@@ -4,13 +4,15 @@ This mod is a compatibility addon that allows mobs from Alex's Mobs to work with
 
 ## Features
 
+Every animal below can be stored in its container and attacked for its drops. Feeding and products follow Alex's Mobs: the same food, the same items and similar timings.
+
 _Animal Cage pickable_:
-- Alligator Snapping Turtle - can be fed cod, and sheared
-- Anaconda - can be fed chicken, and it sheds its skin
+- Alligator Snapping Turtle - can be fed cod, and sheared for seagrass (5% chance of a Spiked Scute)
 - Anteater - can be fed leafcutter and pupa
-- Bison - can be fed wheat, and sheared
+- Bison - can be fed wheat, and sheared for 2-3 fur
 - Capuchin Monkey - can be fed insect items
-- Cockroach - can be fed sugar, and can drop eggs using bucket
+- Cockroach - can be fed sugar, and drops an ootheca using bucket
+- Crocodile - can be fed rotten flesh, and can drop eggs using bucket
 - Elephant - can be fed acacia blossom
 - Emu - can be fed apple, grass or leaves, and can drop eggs using bucket
 - Endergrade - can be fed chorus fruit
@@ -35,7 +37,7 @@ _Animal Cage pickable_:
 - Roadrunner - can be fed insect items, and sheared for feathers
 - Sea Bear - can be fed fishes
 - Seal - can be fed fishes
-- Shoebill -
+- Shoebill - cannot be fed, drops feathers when attacked
 - Snow Leopard - can be fed moose ribs
 - Spectre - can be fed soul heart
 - Stradpole - can be fed mosquito larva, and can be picked up with lava bucket
@@ -50,6 +52,7 @@ _Animal Cage pickable_:
 - Potoo (1.19+) - can be fed dead bush or grass
 - Mudskipper (1.19+) - can be fed insect items and lobster tail, and can be picked up with water bucket
 
+
 _Avian Net pickable_:
 - Bald Eagle - can be fed rotten flesh
 - Cosmaw - can be fed with cosmic cod
@@ -59,12 +62,12 @@ _Avian Net pickable_:
 - Hummingbird - can be fed flowers
 - Seagull - can be fed cod
 - Spectre - can be fed soul heart
-- Sunbird -
+- Sunbird - cannot be fed
 - Toucan - can be fed egg
 
+
 _Aquatic Jar pickable_:
-- Alligator Snapping Turtle - can be fed cod, and sheared
-- Anaconda - can be fed chicken, and it sheds its skin
+- Alligator Snapping Turtle - can be fed cod, and sheared for seagrass (5% chance of a Spiked Scute)
 - Blobfish - can be picked up with water bucket
 - Cachalot Whale - can be fed fishes
 - Catfish - can be fed sea pickle, and can be picked up with water bucket
@@ -85,7 +88,27 @@ _Aquatic Jar pickable_:
 - Mudskipper (1.19+) - can be fed insect items and lobster tail, and can be picked up with water bucket
 
 
+_Not pickable_:
+- Anaconda - Animal Pens can show only its head, as its body is made of separate entities.
+
+
+## Datapacks
+
+Every interaction is its own file (`data/alexsmobs/animal_interactions/<entity>/<interaction>.json`), and every product is a loot table, so a datapack can change a single interaction or drop. Which animals can be picked up is set by the Animal Pens entity type tags (`animal_cage_pickable`, `bird_catcher_pickable`, `water_mob_container_pickable`).
+
+
 ## 🛠️ Requirements:
 
-📌 **[Animal Pen](https://modrinth.com/mod/animalpens)** (Required).  
-📖 **[Alex's Mobs](https://modrinth.com/mod/alexs-mobs)** (Required).  
+📌 **[Animal Pens](https://modrinth.com/mod/animalpens)** 2.6.0 or newer (Required).  
+📖 **[Alex's Mobs](https://modrinth.com/mod/alexs-mobs)** on Forge 1.18.2 - 1.20.1 (Required).  
+📖 **[Alex's Mobs Continued](https://modrinth.com/mod/alexs-mobs-continued)** on NeoForge and Fabric (Required).  
+🧵 **[Fabric API](https://modrinth.com/mod/fabric-api)** on Fabric (Required).  
+
+
+## ☕ Java
+
+| Minecraft        | Loaders                | Java |
+|------------------|------------------------|------|
+| 1.18.2 - 1.20.1  | Forge, Fabric (1.20.1) | 17   |
+| 1.20.6 - 1.21.11 | NeoForge, Fabric       | 21   |
+| 26.1+            | NeoForge, Fabric       | 25   |
