@@ -169,7 +169,8 @@ public class ForgeModAnimalInteractionProvider extends AnimalInteractionProvider
             lootEntry(LootEntry.of(ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/bucket/cockroach_egg"),
                 320,
                 true)).
-            cooldown(new CooldownEntry.Linear(6000, -20, 200)).
+            // Alex's Mobs drops an ootheca every 24000-48000 ticks, like mungal spores.
+            cooldown(new CooldownEntry.Linear(24000, -20, 200)).
             redstoneBit(2).
             ordering(ORDER_PRODUCE).
             textLines(TextEntry.ready("display.animal_pen.full_ready",

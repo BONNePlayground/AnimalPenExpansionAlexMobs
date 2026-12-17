@@ -8,7 +8,7 @@
       "redstone_signal": 2,
       "ordering": 20,
       "cooldown": {
-        "base": 6000,
+        "base": 24000,
         "delta": -20,
         "limit": 200,
         "type": "linear"

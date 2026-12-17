@@ -45,7 +45,8 @@ public class ForgeModGiftLootProvider implements Consumer<BiConsumer<ResourceLoc
         consumer.accept(
             ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/shear/bison_fur"),
             LootTable.lootTable().withPool(LootPool.lootPool().
-                setRolls(UniformGenerator.between(2, 4)).
+                // Alex's Mobs drops 2-3 fur per shear.
+                setRolls(UniformGenerator.between(2, 3)).
                 add(LootItem.lootTableItem(AMItemRegistry.BISON_FUR.get())))
         );
 
@@ -53,8 +54,9 @@ public class ForgeModGiftLootProvider implements Consumer<BiConsumer<ResourceLoc
             ResourceLocation.fromNamespaceAndPath(AlexsMobs.MODID, "animal_interactions/shear/snapping_trutle"),
             LootTable.lootTable().withPool(LootPool.lootPool().
                 setRolls(ConstantValue.exactly(1)).
+                // Alex's Mobs gives a 5% scute chance per moss level; pens have no moss, so a fixed 5% is used.
                 add(LootItem.lootTableItem(AMItemRegistry.SPIKED_SCUTE.get()).setWeight(1)).
-                add(LootItem.lootTableItem(Items.SEAGRASS).setWeight(9)))
+                add(LootItem.lootTableItem(Items.SEAGRASS).setWeight(19)))
         );
 
         consumer.accept(

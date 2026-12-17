@@ -8,3 +8,6 @@ Update to Animal Pens 2.6.0.
 - Mob animations are registered through the Animal Pen addon API.
 - Fixed Moose antler drop using a missing loot table.
 - Fixed Stradpole giving a Terrapin bucket instead of a Stradpole bucket.
+- Cockroach ootheca is produced every 24000 ticks, like in Alex's Mobs.
+- Bison shearing gives 2-3 fur, like in Alex's Mobs.
+- Alligator Snapping Turtle shearing gives a Spiked Scute with a 5% chance.
